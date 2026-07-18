@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width" />
+  <title>gg</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>gg</h1>
+  <div id="test"></div>
+
+  <script src="script.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>المدرب الذكي للمقابلات - Smart Interview Coach</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* ===== الأنماط الأساسية ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cairo', 'Inter', sans-serif; background: #060a14; min-height: 100vh; display: flex; justify-content: center; padding: 20px 12px; color: #eef2ff; background-image: radial-gradient(circle at 15% 20%, rgba(99,102,241,0.08) 0%, transparent 50%), radial-gradient(circle at 85% 80%, rgba(139,92,246,0.08) 0%, transparent 50%); }
+        .app-container { max-width: 1150px; width: 100%; }
+        .header { text-align: center; padding: 10px 0 25px; }
+        .header .top-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
+        .header .badge { background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.2); padding: 4px 18px; border-radius: 60px; font-size: 0.7rem; color: #818cf8; letter-spacing: 1px; display: inline-block; }
+        .header h1 { font-size: 2.6rem; font-weight: 800; background: linear-gradient(135deg, #e0e7ff, #a78bfa, #fbbf24); background-size: 200% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 4s ease-in-out infinite; letter-spacing: -1px; }
+        @keyframes shimmer { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .header p { color: #94a3b8; font-size: 1rem; margin-top: 2px; }
+        .header p i { color: #fbbf24; }
+
+        .admin-toggle-btn, .lang-select { background: rgba(30,41,59,0.6); border: 1px solid #1e293b; border-radius: 60px; padding: 8px 20px; color: #e2e8f0; font-family: inherit; font-weight: 700; cursor: pointer; transition: 0.3s; font-size: 0.9rem; appearance: none; -webkit-appearance: none; }
+        .admin-toggle-btn:hover, .lang-select:hover { border-color: #818cf8; }
+        .lang-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 12px center; background-size: 16px; padding-left: 40px; }
+        .lang-select option { background: #0f172a; color: #e2e8f0; }
+
+        .main-card { background: rgba(17,24,39,0.7); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.05); border-radius: 40px; padding: 28px 28px 25px; box-shadow: 0 30px 80px rgba(0,0,0,0.8); margin-bottom: 25px; }
+        .career-selector { margin-bottom: 25px; display: flex; flex-direction: column; gap: 6px; }
+        .career-selector label { font-size: 0.8rem; font-weight: 600; color: #94a3b8; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+        .career-selector label i { color: #818cf8; }
+        .career-selector select { width: 100%; padding: 14px 20px; background: rgba(15,23,42,0.8); border: 1px solid #1e293b; border-radius: 16px; color: #e2e8f0; font-family: inherit; font-size: 1.05rem; font-weight: 600; cursor: pointer; transition: all 0.3s; outline: none; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 16px center; background-size: 20px; padding-left: 50px; }
+        .career-selector select:hover { border-color: #4b5563; }
+        .career-selector select:focus { border-color: #818cf8; box-shadow: 0 0 0 4px rgba(99,102,241,0.15); }
+        .career-selector select optgroup { background: #0f172a; color: #e2e8f0; font-weight: 700; }
+
+        .admin-panel { background: rgba(15,23,42,0.8); border-radius: 20px; padding: 20px; margin-bottom: 20px; border: 1px solid #2d2a4a; display: none; animation: fadeSlideUp 0.4s ease; }
+        .admin-panel.open { display: block; }
+        .admin-panel h4 { color: #fbbf24; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .admin-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+        .admin-row input { flex: 1; min-width: 150px; padding: 10px 14px; background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; color: #e2e8f0; font-family: inherit; outline: none; }
+        .admin-row input:focus { border-color: #818cf8; }
+        .admin-row select { padding: 10px 14px; background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; color: #e2e8f0; font-family: inherit; outline: none; min-width: 130px; }
+        .admin-row select:focus { border-color: #818cf8; }
+        .admin-row button { padding: 10px 24px; background: linear-gradient(135deg, #818cf8, #6d28d9); border: none; border-radius: 12px; color: #fff; font-weight: 700; cursor: pointer; transition: 0.3s; font-family: inherit; }
+        .admin-row button:hover { transform: scale(1.02); box-shadow: 0 0 30px rgba(99,102,241,0.3); }
+        .admin-row button.danger { background: #dc2626; }
+        .admin-row button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+        .admin-questions-list { margin-top: 10px; max-height: 150px; overflow-y: auto; }
+        .admin-questions-list .q-item { background: #0f172a; padding: 8px 14px; border-radius: 8px; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #1e293b; font-size: 0.85rem; }
+        .admin-questions-list .q-item button { background: #dc2626; border: none; border-radius: 30px; padding: 2px 12px; color: #fff; cursor: pointer; font-size: 0.7rem; }
+
+        .question-area { background: rgba(15,23,42,0.6); border-radius: 24px; padding: 22px 26px; border: 1px solid rgba(51,65,85,0.3); margin-bottom: 20px; position: relative; overflow: hidden; }
+        .question-area::before { content: ''; position: absolute; top: 0; right: 0; width: 4px; height: 100%; background: linear-gradient(to bottom, #818cf8, #c084fc); border-radius: 4px; }
+        .q-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+        .q-label { font-size: 0.7rem; color: #64748b; letter-spacing: 1.5px; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+        .q-label i { color: #fbbf24; }
+        .q-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+        .q-tools button { background: rgba(30,41,59,0.5); border: 1px solid #1e293b; border-radius: 30px; padding: 4px 14px; color: #94a3b8; font-family: inherit; font-size: 0.7rem; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 5px; }
+        .q-tools button:hover { background: #1e293b; color: #e2e8f0; border-color: #4b5563; }
+        .q-tools button.active-tool { border-color: #fbbf24; color: #fbbf24; }
+        .q-text { font-size: 1.5rem; font-weight: 700; color: #f8fafc; line-height: 1.6; margin: 6px 0 10px; transition: 0.3s; }
+        .q-text.large-text { font-size: 2rem; }
+        .q-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+        .q-counter { font-size: 0.8rem; color: #475569; font-weight: 600; }
+        .q-nav-buttons { display: flex; gap: 6px; }
+        .q-nav-buttons button { background: rgba(30,41,59,0.4); border: 1px solid #1e293b; border-radius: 30px; padding: 4px 14px; color: #94a3b8; font-family: inherit; font-size: 0.75rem; cursor: pointer; transition: 0.3s; }
+        .q-nav-buttons button:hover { background: #1e293b; color: #e2e8f0; }
+        .suggestion-box { background: rgba(15,23,42,0.8); border-radius: 16px; padding: 16px 20px; margin-top: 14px; border: 1px solid #2d2a4a; border-right: 4px solid #fbbf24; display: none; animation: fadeSlideUp 0.4s ease; }
+        .suggestion-box h5 { color: #fbbf24; font-size: 0.85rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+        .suggestion-box p { color: #cbd5e1; font-size: 0.9rem; line-height: 1.8; }
+        .suggestion-box .tips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .suggestion-box .tips span { background: #1e293b; padding: 4px 14px; border-radius: 30px; font-size: 0.75rem; color: #94a3b8; }
+        .prep-timer { display: none; text-align: center; padding: 12px; background: rgba(0,0,0,0.3); border-radius: 16px; margin-top: 10px; border: 1px solid #1e293b; }
+        .prep-timer .big-number { font-size: 2.8rem; font-weight: 800; color: #fbbf24; }
+        .prep-timer .label { color: #64748b; font-size: 0.8rem; }
+
+        .record-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; margin: 12px 0 15px; }
+        .record-btn { padding: 15px 40px; border-radius: 60px; border: none; font-family: inherit; font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.3s; background: #1e293b; color: #94a3b8; }
+        .record-btn.recording { background: #dc2626; color: #fff; animation: pulse-red 1.5s infinite; box-shadow: 0 0 40px rgba(220,38,38,0.2); }
+        @keyframes pulse-red { 0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.3); } 70% { box-shadow: 0 0 0 15px rgba(220,38,38,0); } 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); } }
+        .record-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .timer { font-size: 1.8rem; font-weight: 700; color: #e2e8f0; min-width: 80px; text-align: center; font-variant-numeric: tabular-nums; background: rgba(0,0,0,0.3); padding: 4px 16px; border-radius: 40px; border: 1px solid #1e293b; }
+        .action-btn { padding: 15px 28px; border-radius: 60px; border: 1px solid #334155; background: transparent; color: #94a3b8; font-family: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 8px; }
+        .action-btn:hover { background: #1e293b; border-color: #64748b; color: #e2e8f0; }
+
+        .wave-container { background: #0a0f1a; border-radius: 20px; height: 80px; margin: 8px 0 5px; overflow: hidden; border: 1px solid #1e293b; transition: 0.4s; }
+        .wave-container.active-wave { border-color: #818cf8; box-shadow: 0 0 30px rgba(99,102,241,0.1); }
+        .wave-container canvas { width: 100%; height: 100%; display: block; }
+
+        .transcript-box { background: #0f172a; border-radius: 20px; padding: 16px 20px; margin-top: 16px; border: 1px solid #1e293b; min-height: 70px; }
+        .transcript-box .label { font-size: 0.7rem; color: #64748b; letter-spacing: 1px; }
+        .transcript-box .text { color: #cbd5e1; line-height: 1.9; font-size: 1rem; }
+        .transcript-box .text .placeholder { color: #475569; }
+
+        .analyze-btn { width: 100%; padding: 17px; background: linear-gradient(135deg, #818cf8, #6d28d9); border: none; border-radius: 20px; color: #fff; font-family: inherit; font-size: 1.15rem; font-weight: 700; cursor: pointer; transition: all 0.3s; margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 12px; box-shadow: 0 8px 30px rgba(99,102,241,0.2); }
+        .analyze-btn:hover { transform: scale(1.02); box-shadow: 0 12px 45px rgba(99,102,241,0.4); }
+        .analyze-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+        .results-area { margin-top: 28px; display: none; animation: fadeSlideUp 0.5s ease; }
+        @keyframes fadeSlideUp { 0% { opacity: 0; transform: translateY(25px); } 100% { opacity: 1; transform: translateY(0); } }
+        .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 14px; margin-bottom: 22px; }
+        .result-card { background: rgba(15,23,42,0.8); backdrop-filter: blur(8px); border-radius: 20px; padding: 18px 10px; text-align: center; border: 1px solid #1e293b; transition: 0.3s; }
+        .result-card:hover { border-color: #4b5563; }
+        .result-card .r-icon { font-size: 1.4rem; display: block; margin-bottom: 2px; }
+        .result-card .r-label { font-size: 0.65rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.3px; }
+        .result-card .r-value { font-size: 2rem; font-weight: 800; margin-top: 2px; }
+        .r-value.green { color: #4ade80; }
+        .r-value.gold { color: #facc15; }
+        .r-value.blue { color: #60a5fa; }
+        .r-value.pink { color: #f472b6; }
+        .r-value.purple { color: #a78bfa; }
+        .r-value.orange { color: #fb923c; }
+
+        .feedback-box { background: rgba(15,23,42,0.8); border-radius: 24px; padding: 22px 26px; border: 1px solid #1e293b; border-right: 6px solid #818cf8; margin-bottom: 22px; }
+        .feedback-box h4 { color: #a78bfa; font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        .feedback-box p { color: #cbd5e1; line-height: 2; font-size: 0.95rem; }
+        .badge-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .badge-list span { padding: 5px 18px; border-radius: 60px; font-size: 0.75rem; font-weight: 600; background: #1e293b; color: #94a3b8; }
+        .badge-list span.success { background: #064e3b; color: #4ade80; }
+        .badge-list span.danger { background: #450a0a; color: #f87171; }
+        .badge-list span.warning { background: #451a03; color: #fbbf24; }
+
+        .plans-section { margin-top: 30px; padding-top: 20px; border-top: 1px solid #1e293b; }
+        .plans-section h3 { color: #94a3b8; font-weight: 400; font-size: 1.1rem; margin-bottom: 16px; text-align: center; }
+        .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap: 16px; }
+        .plan-card { background: rgba(15,23,42,0.8); border-radius: 20px; padding: 20px 18px; text-align: center; border: 1px solid #1e293b; transition: 0.3s; position: relative; overflow: hidden; }
+        .plan-card:hover { border-color: #4b5563; transform: translateY(-4px); }
+        .plan-card.popular { border-color: #fbbf24; box-shadow: 0 0 30px rgba(251,191,36,0.1); }
+        .plan-card.popular::before { content: '⭐ الأكثر شيوعاً'; position: absolute; top: 10px; right: 10px; background: #fbbf24; color: #0b0e17; font-size: 0.6rem; font-weight: 700; padding: 2px 12px; border-radius: 30px; }
+        .plan-card .plan-name { font-size: 1.2rem; font-weight: 700; color: #f8fafc; }
+        .plan-card .plan-price { font-size: 2rem; font-weight: 800; color: #fbbf24; margin: 8px 0; }
+        .plan-card .plan-price span { font-size: 1rem; color: #64748b; }
+        .plan-card .plan-features { list-style: none; text-align: right; margin: 12px 0; }
+        .plan-card .plan-features li { color: #94a3b8; font-size: 0.85rem; padding: 4px 0; display: flex; align-items: center; gap: 8px; }
+        .plan-card .plan-features li i { color: #4ade80; font-size: 0.8rem; }
+        .plan-card .plan-btn { width: 100%; padding: 12px; border: none; border-radius: 40px; font-family: inherit; font-weight: 700; cursor: pointer; transition: 0.3s; background: #1e293b; color: #94a3b8; }
+        .plan-card .plan-btn:hover { background: #818cf8; color: #fff; }
+        .plan-card .plan-btn.primary { background: linear-gradient(135deg, #818cf8, #6d28d9); color: #fff; }
+        .plan-card .plan-btn.primary:hover { box-shadow: 0 0 30px rgba(99,102,241,0.3); }
+
+        .payment-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 1000; justify-content: center; align-items: center; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+        .payment-modal.open { display: flex; }
+        .payment-modal .modal-content { background: #141a24; border-radius: 32px; padding: 35px 30px; max-width: 450px; width: 100%; border: 1px solid #2a3344; box-shadow: 0 30px 80px rgba(0,0,0,0.9); position: relative; }
+        .payment-modal .modal-content .close-btn { position: absolute; top: 15px; left: 20px; background: transparent; border: none; color: #64748b; font-size: 1.5rem; cursor: pointer; }
+        .payment-modal .modal-content h3 { color: #f8fafc; font-size: 1.4rem; margin-bottom: 6px; text-align: center; }
+        .payment-modal .modal-content .sub-text { color: #94a3b8; text-align: center; font-size: 0.9rem; margin-bottom: 20px; }
+        .payment-modal .modal-content .card-form { display: flex; flex-direction: column; gap: 14px; }
+        .payment-modal .modal-content .card-form input { padding: 12px 16px; background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; color: #e2e8f0; font-family: inherit; outline: none; }
+        .payment-modal .modal-content .card-form input:focus { border-color: #818cf8; }
+        .payment-modal .modal-content .card-row { display: flex; gap: 10px; }
+        .payment-modal .modal-content .card-row input { flex: 1; }
+        .payment-modal .modal-content .pay-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #4ade80, #22c55e); border: none; border-radius: 16px; color: #0b0e17; font-family: inherit; font-weight: 700; font-size: 1.1rem; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        .payment-modal .modal-content .pay-btn:hover { transform: scale(1.02); box-shadow: 0 0 40px rgba(74,222,128,0.3); }
+        .payment-modal .modal-content .note { font-size: 0.7rem; color: #475569; text-align: center; margin-top: 12px; }
+
+        .history-section { margin-top: 30px; }
+        .history-section h3 { color: #64748b; font-weight: 400; font-size: 0.95rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .history-item { background: rgba(15,23,42,0.6); border-radius: 14px; padding: 12px 18px; border: 1px solid #1e293b; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+        .history-item .h-text { color: #e2e8f0; font-size: 0.85rem; }
+        .history-item .h-score { font-weight: 700; color: #4ade80; font-size: 0.8rem; }
+
+        .disclaimer { background: rgba(30,26,42,0.8); border-radius: 14px; padding: 12px 18px; margin-top: 22px; display: flex; align-items: center; gap: 12px; color: #a5b4fc; font-size: 0.75rem; border: 1px solid #2d2a4a; }
+        .disclaimer i { color: #facc15; font-size: 1.1rem; }
+        .plan-status { display: inline-block; background: rgba(30,41,59,0.6); border: 1px solid #1e293b; border-radius: 60px; padding: 4px 18px; font-size: 0.75rem; color: #94a3b8; }
+        .plan-status .highlight { color: #fbbf24; font-weight: 700; }
+
+        @media (max-width: 700px) { .header h1 { font-size: 1.8rem; } .q-text { font-size: 1.1rem; } .q-text.large-text { font-size: 1.4rem; } .record-btn { padding: 12px 22px; font-size: 0.9rem; } .timer { font-size: 1.4rem; min-width: 60px; padding: 2px 10px; } .result-grid { grid-template-columns: 1fr 1fr; } .plans-grid { grid-template-columns: 1fr; } .admin-row { flex-direction: column; } .lang-select { font-size: 0.75rem; padding: 6px 14px; } .q-tools button { font-size: 0.6rem; padding: 3px 10px; } .payment-modal .modal-content { margin: 15px; padding: 25px 20px; } }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #0a0f1a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="header">
+        <div class="top-row">
+            <div class="badge"><i class="fas fa-microchip"></i> <span data-i18n="badge">AI Coach v7.0</span></div>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <span class="plan-status" id="planStatus"><i class="fas fa-crown"></i> <span data-i18n="statusFree">مجاني</span></span>
+                <button class="admin-toggle-btn" id="adminToggleBtn" disabled><i class="fas fa-cog"></i> <span data-i18n="adminBtn">إدارة المهن</span></button>
+                <select class="lang-select" id="langSelect">
+                    <option value="ar">العربية</option>
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
+                    <option value="es">Español</option>
+                    <option value="de">Deutsch</option>
+                    <option value="pt">Português</option>
+                    <option value="tr">Türkçe</option>
+                </select>
+            </div>
+        </div>
+        <h1><i class="fas fa-microphone-alt" style="margin-left:12px; -webkit-text-fill-color:initial; color:#818cf8;"></i> <span data-i18n="title">المدرب الذكي للمقابلات</span></h1>
+        <p><i class="fas fa-robot"></i> <span data-i18n="subtitle">سجّل إجابتك، احصل على تقييم فوري</span></p>
+    </div>
+
+    <div class="main-card">
+        <div class="career-selector">
+            <label for="careerSelect"><i class="fas fa-briefcase"></i> <span data-i18n="selectCareer">اختر تخصصك المهني</span></label>
+            <select id="careerSelect"></select>
+        </div>
+
+        <div class="admin-panel" id="adminPanel">
+            <h4><i class="fas fa-tools"></i> <span data-i18n="adminTitle">إدارة المهن والأسئلة</span></h4>
+            <div class="admin-row">
+                <input type="text" id="newCareerName" placeholder="اسم المهنة الجديدة" data-i18n-placeholder="newCareerPlaceholder" />
+                <select id="newCareerCategory" style="padding:10px 14px; background:#0f172a; border:1px solid #1e293b; border-radius:12px; color:#e2e8f0; font-family:inherit; outline:none; min-width:130px;">
+                    <option value="تقنية">تقنية</option>
+                    <option value="إدارية">إدارية</option>
+                    <option value="طبية">طبية</option>
+                    <option value="هندسية">هندسية</option>
+                    <option value="قانونية">قانونية</option>
+                    <option value="تعليمية">تعليمية</option>
+                    <option value="خدمات">خدمات</option>
+                    <option value="إعلامية">إعلامية</option>
+                </select>
+                <button id="addCareerBtn"><i class="fas fa-plus"></i> <span data-i18n="addCareer">إضافة مهنة</span></button>
+            </div>
+            <div class="admin-row">
+                <input type="text" id="newQuestionInput" placeholder="سؤال جديد" data-i18n-placeholder="newQuestionPlaceholder" />
+                <button id="addQuestionBtn"><i class="fas fa-plus"></i> <span data-i18n="addQuestion">إضافة سؤال</span></button>
+            </div>
+            <div class="admin-questions-list" id="adminQuestionsList"></div>
+        </div>
+
+        <div class="question-area">
+            <div class="q-header">
+                <div class="q-label"><i class="fas fa-question-circle"></i> <span data-i18n="questionLabel">سؤال المقابلة</span></div>
+                <div class="q-tools">
+                    <button id="repeatBtn" title="إعادة"><i class="fas fa-rotate-right"></i> <span data-i18n="repeat">إعادة</span></button>
+                    <button id="suggestionBtn" title="نموذج"><i class="fas fa-lightbulb"></i> <span data-i18n="suggestion">نموذج</span></button>
+                    <button id="prepTimerBtn" title="مؤقت"><i class="fas fa-hourglass-half"></i> <span data-i18n="prepTimer">مؤقت</span></button>
+                    <button id="fontToggleBtn" title="تكبير"><i class="fas fa-text-height"></i> <span data-i18n="fontToggle">تكبير</span></button>
+                    <button id="favoriteBtn" title="مفضلة"><i class="far fa-star"></i></button>
+                </div>
+            </div>
+            <div class="q-text" id="questionText">حدثني عن نفسك ولماذا أنت مناسب لهذا المنصب؟</div>
+            <div class="suggestion-box" id="suggestionBox">
+                <h5><i class="fas fa-lightbulb"></i> <span data-i18n="suggestionTitle">نموذج إجابة مقترحة</span></h5>
+                <p id="suggestionText">نموذج إجابة ...</p>
+                <div class="tips" id="tipsContainer">
+                    <span>💡 <span data-i18n="tip1">كن محدداً</span></span>
+                    <span>📊 <span data-i18n="tip2">استخدم أرقاماً</span></span>
+                    <span>🎯 <span data-i18n="tip3">اربط بالوظيفة</span></span>
+                </div>
+            </div>
+            <div class="prep-timer" id="prepTimer">
+                <div class="big-number" id="prepCountdown">30</div>
+                <div class="label"><span data-i18n="prepLabel">ثانية للتحضير</span></div>
+            </div>
+            <div class="q-footer">
+                <div class="q-counter" id="questionCounter">السؤال 1 من 5</div>
+                <div class="q-nav-buttons">
+                    <button id="prevQBtn"><i class="fas fa-chevron-right"></i> <span data-i18n="prev">السابق</span></button>
+                    <button id="nextQBtn"><span data-i18n="next">التالي</span> <i class="fas fa-chevron-left"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="record-controls">
+            <button class="record-btn" id="recordBtn"><i class="fas fa-circle"></i> <span data-i18n="record">سجّل إجابتك</span></button>
+            <div class="timer" id="timerDisplay">00:00</div>
+            <button class="action-btn" id="resetBtn"><i class="fas fa-undo"></i> <span data-i18n="reset">إعادة</span></button>
+        </div>
+
+        <div class="wave-container" id="waveContainer">
+            <canvas id="waveCanvas"></canvas>
+        </div>
+
+        <div class="transcript-box">
+            <div class="label"><i class="fas fa-file-alt"></i> <span data-i18n="transcriptLabel">النص المستخلص</span></div>
+            <div class="text" id="transcriptText"><span class="placeholder" data-i18n="transcriptPlaceholder">ستظهر كلماتك ...</span></div>
+        </div>
+
+        <button class="analyze-btn" id="analyzeBtn"><i class="fas fa-chart-simple"></i> <span data-i18n="analyze">تحليل الأداء</span></button>
+
+        <div class="results-area" id="resultsArea">
+            <div class="result-grid">
+                <div class="result-card"><span class="r-icon"><i class="fas fa-gauge-high" style="color:#60a5fa;"></i></span><div class="r-label" data-i18n="rSpeed">سرعة الكلام</div><div class="r-value blue" id="speedResult">0 <span style="font-size:0.8rem;color:#64748b;">ك/د</span></div></div>
+                <div class="result-card"><span class="r-icon"><i class="fas fa-ban" style="color:#fb923c;"></i></span><div class="r-label" data-i18n="rFiller">كلمات الحشو</div><div class="r-value orange" id="fillerResult">0</div></div>
+                <div class="result-card"><span class="r-icon"><i class="fas fa-font" style="color:#facc15;"></i></span><div class="r-label" data-i18n="rWords">إجمالي الكلمات</div><div class="r-value gold" id="wordsResult">0</div></div>
+                <div class="result-card"><span class="r-icon"><i class="fas fa-clock" style="color:#f472b6;"></i></span><div class="r-label" data-i18n="rDuration">مدة الإجابة</div><div class="r-value pink" id="durationResult">0:00</div></div>
+                <div class="result-card"><span class="r-icon"><i class="fas fa-star" style="color:#a78bfa;"></i></span><div class="r-label" data-i18n="rConfidence">نسبة الثقة</div><div class="r-value purple" id="confidenceResult">0%</div></div>
+            </div>
+            <div class="feedback-box">
+                <h4><i class="fas fa-lightbulb"></i> <span data-i18n="feedbackTitle">ملاحظات الذكاء الاصطناعي</span></h4>
+                <p id="feedbackText"><span data-i18n="feedbackPlaceholder">قم بالتسجيل أولاً ثم اضغط تحليل.</span></p>
+                <div class="badge-list" id="badgeContainer">
+                    <span class="success">✔️ <span data-i18n="ready">جاهز للتحليل</span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="plans-section">
+            <h3><i class="fas fa-crown"></i> <span data-i18n="plansTitle">اختر الباقة المناسبة لك</span></h3>
+            <div class="plans-grid" id="plansGrid">
+                <!-- يتم إنشاؤها بواسطة جافاسكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <div class="history-section">
+        <h3><i class="fas fa-clock-rotate-left"></i> <span data-i18n="historyTitle">جلساتك السابقة</span></h3>
+        <div id="historyList">
+            <div class="history-item"><span class="h-text" data-i18n="noHistory">لا توجد جلسات بعد.</span></div>
+        </div>
+    </div>
+
+    <div class="disclaimer">
+        <i class="fas fa-triangle-exclamation"></i>
+        <span><strong data-i18n="disclaimerStrong">تنبيه:</strong> <span data-i18n="disclaimerText">نسخة تجريبية، تعمل محلياً في المتصفح.</span></span>
+    </div>
+</div>
+
+<div class="payment-modal" id="paymentModal">
+    <div class="modal-content">
+        <button class="close-btn" id="closePaymentBtn"><i class="fas fa-times"></i></button>
+        <h3 data-i18n="paymentTitle">💳 إتمام الدفع</h3>
+        <p class="sub-text" data-i18n="paymentSub">أدخل بيانات بطاقتك (Mastercard/Visa)</p>
+        <div class="card-form">
+            <input type="text" id="cardNumber" placeholder="رقم البطاقة" maxlength="19" data-i18n-placeholder="cardNumberPlaceholder" />
+            <div class="card-row">
+                <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" data-i18n-placeholder="cardExpiryPlaceholder" />
+                <input type="text" id="cardCvv" placeholder="CVV" maxlength="4" data-i18n-placeholder="cardCvvPlaceholder" />
+            </div>
+            <input type="text" id="cardName" placeholder="الاسم على البطاقة" data-i18n-placeholder="cardNamePlaceholder" />
+        </div>
+        <button class="pay-btn" id="confirmPaymentBtn"><i class="fas fa-check-circle"></i> <span data-i18n="paymentConfirm">تأكيد الدفع</span></button>
+        <p class="note" data-i18n="paymentNote">⚠️ سيتم حفظ حالة الاشتراك محلياً.</p>
+    </div>
+</div>
+
+<script>
+// ============================================================
+// 1. اللغات المدعومة (7 لغات)
+// ============================================================
+const SUPPORTED_LANGS = ['ar','en','fr','es','de','pt','tr'];
+const LANG_LABELS = { ar:'العربية', en:'English', fr:'Français', es:'Español', de:'Deutsch', pt:'Português', tr:'Türkçe' };
+
+// ============================================================
+// 2. قائمة المهن (40+ مهنة) مع تسميات متعددة اللغات
+// ============================================================
+const careerList = [
+    { id: 'programming', category: 'تقنية', labelAr: 'برمجة', labelEn: 'Programming', labelFr: 'Programmation', labelEs: 'Programación', labelDe: 'Programmierung', labelPt: 'Programação', labelTr: 'Programlama' },
+    { id: 'networking', category: 'تقنية', labelAr: 'شبكات', labelEn: 'Networking', labelFr: 'Réseaux', labelEs: 'Redes', labelDe: 'Netzwerke', labelPt: 'Redes', labelTr: 'Ağlar' },
+    { id: 'cybersecurity', category: 'تقنية', labelAr: 'أمن سيبراني', labelEn: 'Cybersecurity', labelFr: 'Cybersécurité', labelEs: 'Ciberseguridad', labelDe: 'Cybersicherheit', labelPt: 'Cibersegurança', labelTr: 'Siber Güvenlik' },
+    { id: 'ai_ml', category: 'تقنية', labelAr: 'ذكاء اصطناعي', labelEn: 'AI/ML', labelFr: 'IA/ML', labelEs: 'IA/ML', labelDe: 'KI/ML', labelPt: 'IA/ML', labelTr: 'YZ/ML' },
+    { id: 'tech_support', category: 'تقنية', labelAr: 'دعم فني', labelEn: 'Tech Support', labelFr: 'Support Technique', labelEs: 'Soporte Técnico', labelDe: 'Technischer Support', labelPt: 'Suporte Técnico', labelTr: 'Teknik Destek' },
+    { id: 'hr', category: 'إدارية', labelAr: 'موارد بشرية', labelEn: 'HR', labelFr: 'RH', labelEs: 'RRHH', labelDe: 'Personalwesen', labelPt: 'RH', labelTr: 'İK' },
+    { id: 'marketing', category: 'إدارية', labelAr: 'تسويق', labelEn: 'Marketing', labelFr: 'Marketing', labelEs: 'Marketing', labelDe: 'Marketing', labelPt: 'Marketing', labelTr: 'Pazarlama' },
+    { id: 'sales', category: 'إدارية', labelAr: 'مبيعات', labelEn: 'Sales', labelFr: 'Ventes', labelEs: 'Ventas', labelDe: 'Vertrieb', labelPt: 'Vendas', labelTr: 'Satış' },
+    { id: 'project_management', category: 'إدارية', labelAr: 'إدارة مشاريع', labelEn: 'Project Management', labelFr: 'Gestion de Projet', labelEs: 'Gestión de Proyectos', labelDe: 'Projektmanagement', labelPt: 'Gerenciamento de Projetos', labelTr: 'Proje Yönetimi' },
+    { id: 'finance', category: 'إدارية', labelAr: 'مالية', labelEn: 'Finance', labelFr: 'Finance', labelEs: 'Finanzas', labelDe: 'Finanzen', labelPt: 'Finanças', labelTr: 'Finans' },
+    { id: 'medicine', category: 'طبية', labelAr: 'طب', labelEn: 'Medicine', labelFr: 'Médecine', labelEs: 'Medicina', labelDe: 'Medizin', labelPt: 'Medicina', labelTr: 'Tıp' },
+    { id: 'nursing', category: 'طبية', labelAr: 'تمريض', labelEn: 'Nursing', labelFr: 'Soins Infirmiers', labelEs: 'Enfermería', labelDe: 'Krankenpflege', labelPt: 'Enfermagem', labelTr: 'Hemşirelik' },
+    { id: 'pharmacy', category: 'طبية', labelAr: 'صيدلة', labelEn: 'Pharmacy', labelFr: 'Pharmacie', labelEs: 'Farmacia', labelDe: 'Pharmazie', labelPt: 'Farmácia', labelTr: 'Eczacılık' },
+    { id: 'lab_tech', category: 'طبية', labelAr: 'مختبرات', labelEn: 'Lab Tech', labelFr: 'Technique de Laboratoire', labelEs: 'Tecnología de Laboratorio', labelDe: 'Labortechnik', labelPt: 'Tecnologia de Laboratório', labelTr: 'Laboratuvar Teknolojisi' },
+    { id: 'health_admin', category: 'طبية', labelAr: 'إدارة صحية', labelEn: 'Health Admin', labelFr: 'Administration de la Santé', labelEs: 'Administración Sanitaria', labelDe: 'Gesundheitsverwaltung', labelPt: 'Administração de Saúde', labelTr: 'Sağlık Yönetimi' },
+    { id: 'civil_eng', category: 'هندسية', labelAr: 'هندسة مدنية', labelEn: 'Civil Engineering', labelFr: 'Génie Civil', labelEs: 'Ingeniería Civil', labelDe: 'Bauingenieurwesen', labelPt: 'Engenharia Civil', labelTr: 'İnşaat Mühendisliği' },
+    { id: 'electrical_eng', category: 'هندسية', labelAr: 'هندسة كهربائية', labelEn: 'Electrical Engineering', labelFr: 'Génie Électrique', labelEs: 'Ingeniería Eléctrica', labelDe: 'Elektrotechnik', labelPt: 'Engenharia Elétrica', labelTr: 'Elektrik Mühendisliği' },
+    { id: 'mechanical_eng', category: 'هندسية', labelAr: 'هندسة ميكانيكية', labelEn: 'Mechanical Engineering', labelFr: 'Génie Mécanique', labelEs: 'Ingeniería Mecánica', labelDe: 'Maschinenbau', labelPt: 'Engenharia Mecânica', labelTr: 'Makine Mühendisliği' },
+    { id: 'architecture', category: 'هندسية', labelAr: 'هندسة معمارية', labelEn: 'Architecture', labelFr: 'Architecture', labelEs: 'Arquitectura', labelDe: 'Architektur', labelPt: 'Arquitetura', labelTr: 'Mimarlık' },
+    { id: 'industrial_eng', category: 'هندسية', labelAr: 'هندسة صناعية', labelEn: 'Industrial Engineering', labelFr: 'Génie Industriel', labelEs: 'Ingeniería Industrial', labelDe: 'Industrietechnik', labelPt: 'Engenharia Industrial', labelTr: 'Endüstri Mühendisliği' },
+    { id: 'law', category: 'قانونية', labelAr: 'محاماة', labelEn: 'Law', labelFr: 'Droit', labelEs: 'Derecho', labelDe: 'Recht', labelPt: 'Direito', labelTr: 'Hukuk' },
+    { id: 'legal_consult', category: 'قانونية', labelAr: 'استشارات قانونية', labelEn: 'Legal Consult', labelFr: 'Conseil Juridique', labelEs: 'Consultoría Legal', labelDe: 'Rechtsberatung', labelPt: 'Consultoria Jurídica', labelTr: 'Hukuk Danışmanlığı' },
+    { id: 'arbitration', category: 'قانونية', labelAr: 'تحكيم', labelEn: 'Arbitration', labelFr: 'Arbitrage', labelEs: 'Arbitraje', labelDe: 'Schiedsgerichtsbarkeit', labelPt: 'Arbitragem', labelTr: 'Tahkim' },
+    { id: 'corporate_law', category: 'قانونية', labelAr: 'قانون الشركات', labelEn: 'Corporate Law', labelFr: 'Droit des Sociétés', labelEs: 'Derecho Corporativo', labelDe: 'Gesellschaftsrecht', labelPt: 'Direito Societário', labelTr: 'Şirket Hukuku' },
+    { id: 'human_rights', category: 'قانونية', labelAr: 'حقوق الإنسان', labelEn: 'Human Rights', labelFr: 'Droits de l\'Homme', labelEs: 'Derechos Humanos', labelDe: 'Menschenrechte', labelPt: 'Direitos Humanos', labelTr: 'İnsan Hakları' },
+    { id: 'teaching', category: 'تعليمية', labelAr: 'تدريس', labelEn: 'Teaching', labelFr: 'Enseignement', labelEs: 'Enseñanza', labelDe: 'Lehre', labelPt: 'Ensino', labelTr: 'Öğretim' },
+    { id: 'training', category: 'تعليمية', labelAr: 'تدريب', labelEn: 'Training', labelFr: 'Formation', labelEs: 'Capacitación', labelDe: 'Ausbildung', labelPt: 'Treinamento', labelTr: 'Eğitim' },
+    { id: 'curriculum_dev', category: 'تعليمية', labelAr: 'تطوير مناهج', labelEn: 'Curriculum Development', labelFr: 'Développement de Programmes', labelEs: 'Desarrollo Curricular', labelDe: 'Lehrplanentwicklung', labelPt: 'Desenvolvimento Curricular', labelTr: 'Müfredat Geliştirme' },
+    { id: 'education_admin', category: 'تعليمية', labelAr: 'إدارة تعليمية', labelEn: 'Education Admin', labelFr: 'Administration de l\'Éducation', labelEs: 'Administración Educativa', labelDe: 'Bildungsverwaltung', labelPt: 'Administração Educacional', labelTr: 'Eğitim Yönetimi' },
+    { id: 'edtech', category: 'تعليمية', labelAr: 'تكنولوجيا التعليم', labelEn: 'EdTech', labelFr: 'EdTech', labelEs: 'EdTech', labelDe: 'EdTech', labelPt: 'EdTech', labelTr: 'EdTech' },
+    { id: 'customer_service', category: 'خدمات', labelAr: 'خدمة عملاء', labelEn: 'Customer Service', labelFr: 'Service Client', labelEs: 'Atención al Cliente', labelDe: 'Kundenservice', labelPt: 'Atendimento ao Cliente', labelTr: 'Müşteri Hizmetleri' },
+    { id: 'tourism', category: 'خدمات', labelAr: 'سياحة', labelEn: 'Tourism', labelFr: 'Tourisme', labelEs: 'Turismo', labelDe: 'Tourismus', labelPt: 'Turismo', labelTr: 'Turizm' },
+    { id: 'hospitality', category: 'خدمات', labelAr: 'ضيافة', labelEn: 'Hospitality', labelFr: 'Hôtellerie', labelEs: 'Hostelería', labelDe: 'Gastgewerbe', labelPt: 'Hospitalidade', labelTr: 'Ağırlama' },
+    { id: 'logistics', category: 'خدمات', labelAr: 'لوجستيات', labelEn: 'Logistics', labelFr: 'Logistique', labelEs: 'Logística', labelDe: 'Logistik', labelPt: 'Logística', labelTr: 'Lojistik' },
+    { id: 'transport', category: 'خدمات', labelAr: 'نقل', labelEn: 'Transport', labelFr: 'Transport', labelEs: 'Transporte', labelDe: 'Transport', labelPt: 'Transporte', labelTr: 'Ulaşım' },
+    { id: 'journalism', category: 'إعلامية', labelAr: 'صحافة', labelEn: 'Journalism', labelFr: 'Journalisme', labelEs: 'Periodismo', labelDe: 'Journalismus', labelPt: 'Jornalismo', labelTr: 'Gazetecilik' },
+    { id: 'digital_media', category: 'إعلامية', labelAr: 'إعلام رقمي', labelEn: 'Digital Media', labelFr: 'Médias Numériques', labelEs: 'Medios Digitales', labelDe: 'Digitale Medien', labelPt: 'Mídia Digital', labelTr: 'Dijital Medya' },
+    { id: 'broadcasting', category: 'إعلامية', labelAr: 'بث إذاعي', labelEn: 'Broadcasting', labelFr: 'Radiodiffusion', labelEs: 'Radiodifusión', labelDe: 'Rundfunk', labelPt: 'Radiodifusão', labelTr: 'Yayıncılık' },
+    { id: 'content_creation', category: 'إعلامية', labelAr: 'صناعة المحتوى', labelEn: 'Content Creation', labelFr: 'Création de Contenu', labelEs: 'Creación de Contenido', labelDe: 'Inhaltserstellung', labelPt: 'Criação de Conteúdo', labelTr: 'İçerik Oluşturma' },
+    { id: 'public_relations', category: 'إعلامية', labelAr: 'علاقات عامة', labelEn: 'Public Relations', labelFr: 'Relations Publiques', labelEs: 'Relaciones Públicas', labelDe: 'Öffentlichkeitsarbeit', labelPt: 'Relações Públicas', labelTr: 'Halkla İlişkiler' }
+];
+
+// ============================================================
+// 3. الأسئلة المخصصة لكل مهنة (مترجمة إلى جميع اللغات)
+// ============================================================
+// سنقوم بإنشاء قاموس للترجمات الدقيقة لكل سؤال
+// سنستخدم ترجمات معقولة من خلال القواميس المضمنة
+
+// قوائم الأسئلة الأساسية لكل مهنة (عربية وإنجليزية)
+const baseQuestionsAr = [
+    "حدثني عن نفسك ولماذا أنت مناسب لهذا المنصب؟",
+    "ما هي أكبر مشكلة واجهتها في عملك السابق وكيف حللتها؟",
+    "كيف تتعامل مع ضغط العمل والمواعيد النهائية؟",
+    "ما هي المهارات الرئيسية التي تجعلك مرشحاً مثالياً؟",
+    "أين ترى نفسك بعد 5 سنوات في هذا المجال؟",
+    "كيف تتابع التطورات في مجالك؟",
+    "صف مشروعًا قمت بتنفيذه من الصفر حتى النهاية.",
+    "كيف تتعامل مع فريق عمل غير متجانس؟",
+    "ما هي تجربتك مع التقنيات الحديثة في مجالك؟",
+    "كيف تضمن جودة العمل الذي تقدمه؟"
+];
+
+const baseQuestionsEn = [
+    "Tell me about yourself and why you're suitable for this position?",
+    "What is the biggest challenge you faced in your previous work and how did you solve it?",
+    "How do you handle work pressure and deadlines?",
+    "What are the key skills that make you an ideal candidate?",
+    "Where do you see yourself in 5 years in this field?",
+    "How do you keep up with developments in your field?",
+    "Describe a project you implemented from scratch to completion.",
+    "How do you deal with a diverse team?",
+    "What is your experience with modern technologies in your field?",
+    "How do you ensure the quality of your work?"
+];
+
+// ترجمات الأسئلة الأساسية للغات الأخرى (فرنسي، إسباني، ألماني، برتغالي، تركي)
+// نستخدم ترجمات دقيقة قدر الإمكان
+const translationsBase = {
+    fr: [
+        "Parlez-moi de vous et pourquoi vous êtes adapté à ce poste ?",
+        "Quel est le plus grand défi que vous avez rencontré dans votre travail précédent et comment l'avez-vous résolu ?",
+        "Comment gérez-vous la pression et les délais ?",
+        "Quelles sont les compétences clés qui font de vous un candidat idéal ?",
+        "Où vous voyez-vous dans 5 ans dans ce domaine ?",
+        "Comment suivez-vous les évolutions dans votre domaine ?",
+        "Décrivez un projet que vous avez réalisé de A à Z.",
+        "Comment gérez-vous une équipe diversifiée ?",
+        "Quelle est votre expérience avec les technologies modernes dans votre domaine ?",
+        "Comment assurez-vous la qualité de votre travail ?"
+    ],
+    es: [
+        "Háblame de ti y por qué eres adecuado para este puesto.",
+        "¿Cuál fue el mayor desafío que enfrentaste en tu trabajo anterior y cómo lo resolviste?",
+        "¿Cómo manejas la presión y los plazos?",
+        "¿Cuáles son las habilidades clave que te convierten en un candidato ideal?",
+        "¿Dónde te ves en 5 años en este campo?",
+        "¿Cómo sigues los desarrollos en tu campo?",
+        "Describe un proyecto que hayas implementado desde cero hasta su finalización.",
+        "¿Cómo manejas un equipo diverso?",
+        "¿Cuál es tu experiencia con las tecnologías modernas en tu campo?",
+        "¿Cómo aseguras la calidad de tu trabajo?"
+    ],
+    de: [
+        "Erzählen Sie mir von sich und warum Sie für diese Position geeignet sind.",
+        "Was war die größte Herausforderung, der Sie in Ihrer vorherigen Arbeit gegenüberstanden, und wie haben Sie sie gelöst?",
+        "Wie gehen Sie mit Arbeitsdruck und Terminen um?",
+        "Welche Schlüsselqualifikationen machen Sie zu einem idealen Kandidaten?",
+        "Wo sehen Sie sich in 5 Jahren in diesem Bereich?",
+        "Wie verfolgen Sie die Entwicklungen in Ihrem Bereich?",
+        "Beschreiben Sie ein Projekt, das Sie von Grund auf bis zur Fertigstellung durchgeführt haben.",
+        "Wie gehen Sie mit einem vielfältigen Team um?",
+        "Welche Erfahrungen haben Sie mit modernen Technologien in Ihrem Bereich?",
+        "Wie gewährleisten Sie die Qualität Ihrer Arbeit?"
+    ],
+    pt: [
+        "Fale sobre você e por que você é adequado para esta posição.",
+        "Qual foi o maior desafio que você enfrentou em seu trabalho anterior e como você o resolveu?",
+        "Como você lida com a pressão e os prazos?",
+        "Quais são as principais habilidades que fazem de você um candidato ideal?",
+        "Onde você se vê daqui a 5 anos neste campo?",
+        "Como você acompanha os desenvolvimentos em seu campo?",
+        "Descreva um projeto que você implementou do zero até a conclusão.",
+        "Como você lida com uma equipe diversificada?",
+        "Qual é sua experiência com tecnologias modernas em seu campo?",
+        "Como você garante a qualidade do seu trabalho?"
+    ],
+    tr: [
+        "Kendinizden bahsedin ve bu pozisyon için neden uygunsunuz?",
+        "Önceki işinizde karşılaştığınız en büyük zorluk neydi ve bunu nasıl çözdünüz?",
+        "İş baskısı ve teslim tarihleriyle nasıl başa çıkıyorsunuz?",
+        "Sizi ideal bir aday yapan temel beceriler nelerdir?",
+        "Bu alanda 5 yıl sonra kendinizi nerede görüyorsunuz?",
+        "Alanınızdaki gelişmeleri nasıl takip ediyorsunuz?",
+        "Baştan sona uyguladığınız bir projeyi anlatın.",
+        "Çeşitli bir ekiple nasıl başa çıkıyorsunuz?",
+        "Alanınızdaki modern teknolojilerle deneyiminiz nedir?",
+        "İşinizin kalitesini nasıl sağlıyorsunuz?"
+    ]
+};
+
+// ترجمات الأسئلة المخصصة للمهن المختلفة (على سبيل المثال، بعض المهن)
+const careerSpecificQuestions = {
+    programming: {
+        ar: ["ما هي لغات البرمجة التي تتقنها ولماذا تفضلها؟", "كيف تتعامل مع الأخطاء البرمجية؟"],
+        en: ["Which programming languages do you master and why?", "How do you handle debugging?"],
+        fr: ["Quels langages de programmation maîtrisez-vous et pourquoi ?", "Comment gérez-vous le débogage ?"],
+        es: ["¿Qué lenguajes de programación dominas y por qué?", "¿Cómo manejas la depuración?"],
+        de: ["Welche Programmiersprachen beherrschen Sie und warum?", "Wie gehen Sie mit dem Debugging um?"],
+        pt: ["Quais linguagens de programação você domina e por quê?", "Como você lida com a depuração?"],
+        tr: ["Hangi programlama dillerine hakimsiniz ve neden?", "Hata ayıklama ile nasıl başa çıkıyorsunuz?"]
+    },
+    marketing: {
+        ar: ["كيف تقيس نجاح حملة تسويقية؟", "ما هي أحدث اتجاهات التسويق الرقمي؟"],
+        en: ["How do you measure the success of a marketing campaign?", "What are the latest digital marketing trends?"],
+        fr: ["Comment mesurez-vous le succès d'une campagne marketing ?", "Quelles sont les dernières tendances du marketing digital ?"],
+        es: ["¿Cómo mides el éxito de una campaña de marketing?", "¿Cuáles son las últimas tendencias de marketing digital?"],
+        de: ["Wie messen Sie den Erfolg einer Marketingkampagne?", "Was sind die neuesten Trends im digitalen Marketing?"],
+        pt: ["Como você mede o sucesso de uma campanha de marketing?", "Quais são as últimas tendências de marketing digital?"],
+        tr: ["Bir pazarlama kampanyasının başarısını nasıl ölçersiniz?", "En son dijital pazarlama trendleri nelerdir?"]
+    },
+    hr: {
+        ar: ["كيف تتعامل مع موظف صعب الإرضاء؟", "كيف تبني ثقافة مؤسسية إيجابية؟"],
+        en: ["How do you handle a difficult employee?", "How do you build a positive organizational culture?"],
+        fr: ["Comment gérez-vous un employé difficile ?", "Comment construisez-vous une culture organisationnelle positive ?"],
+        es: ["¿Cómo manejas a un empleado difícil?", "¿Cómo construyes una cultura organizacional positiva?"],
+        de: ["Wie gehen Sie mit einem schwierigen Mitarbeiter um?", "Wie bauen Sie eine positive Unternehmenskultur auf?"],
+        pt: ["Como você lida com um funcionário difícil?", "Como você constrói uma cultura organizacional positiva?"],
+        tr: ["Zor bir çalışanla nasıl başa çıkıyorsunuz?", "Olumlu bir kurum kültürü nasıl oluşturuyorsunuz?"]
+    },
+    finance: {
+        ar: ["كيف تحلل مخاطر الاستثمار؟", "ما هي أهم مؤشرات الأداء المالي؟"],
+        en: ["How do you analyze investment risks?", "What are the key financial performance indicators?"],
+        fr: ["Comment analysez-vous les risques d'investissement ?", "Quels sont les principaux indicateurs de performance financière ?"],
+        es: ["¿Cómo analizas los riesgos de inversión?", "¿Cuáles son los principales indicadores de rendimiento financiero?"],
+        de: ["Wie analysieren Sie Anlagerisiken?", "Was sind die wichtigsten Finanzkennzahlen?"],
+        pt: ["Como você analisa os riscos de investimento?", "Quais são os principais indicadores de desempenho financeiro?"],
+        tr: ["Yatırım risklerini nasıl analiz edersiniz?", "Ana finansal performans göstergeleri nelerdir?"]
+    },
+    medicine: {
+        ar: ["كيف تتعامل مع حالات الطوارئ؟", "كيف تتابع أحدث الأبحاث الطبية؟"],
+        en: ["How do you handle emergencies?", "How do you keep up with the latest medical research?"],
+        fr: ["Comment gérez-vous les urgences ?", "Comment suivez-vous les dernières recherches médicales ?"],
+        es: ["¿Cómo manejas las emergencias?", "¿Cómo sigues las últimas investigaciones médicas?"],
+        de: ["Wie gehen Sie mit Notfällen um?", "Wie verfolgen Sie die neueste medizinische Forschung?"],
+        pt: ["Como você lida com emergências?", "Como você acompanha as últimas pesquisas médicas?"],
+        tr: ["Acil durumlarla nasıl başa çıkıyorsunuz?", "En son tıbbi araştırmaları nasıl takip ediyorsunuz?"]
+    },
+    nursing: {
+        ar: ["كيف تتعامل مع المرضى صعبي المراس؟", "ما هي أهم مهارات التمريض؟"],
+        en: ["How do you handle difficult patients?", "What are the key nursing skills?"],
+        fr: ["Comment gérez-vous les patients difficiles ?", "Quelles sont les principales compétences infirmières ?"],
+        es: ["¿Cómo manejas a los pacientes difíciles?", "¿Cuáles son las principales habilidades de enfermería?"],
+        de: ["Wie gehen Sie mit schwierigen Patienten um?", "Was sind die wichtigsten Pflegefähigkeiten?"],
+        pt: ["Como você lida com pacientes difíceis?", "Quais são as principais habilidades de enfermagem?"],
+        tr: ["Zor hastalarla nasıl başa çıkıyorsunuz?", "Ana hemşirelik becerileri nelerdir?"]
+    }
+    // يمكن إضافة المزيد حسب الحاجة...
+};
+
+// ============================================================
+// 4. بناء بيانات المهن الكاملة
+// ============================================================
+function getQuestionsForCareer(careerId, lang) {
+    const base = translationsBase[lang] || baseQuestionsEn;
+    const specific = careerSpecificQuestions[careerId];
+    let qs = [];
+    if (lang === 'ar') {
+        qs = [...baseQuestionsAr];
+        if (specific && specific.ar) {
+            // نستبدل آخر سؤالين بالأسئلة المخصصة
+            qs = qs.slice(0, 8);
+            qs.push(...specific.ar);
+        }
+    } else if (lang === 'en') {
+        qs = [...baseQuestionsEn];
+        if (specific && specific.en) {
+            qs = qs.slice(0, 8);
+            qs.push(...specific.en);
+        }
+    } else {
+        // لغة أخرى
+        qs = [...(translationsBase[lang] || baseQuestionsEn)];
+        // نضيف الأسئلة المخصصة إذا وجدت
+        if (specific && specific[lang]) {
+            qs = qs.slice(0, 8);
+            qs.push(...specific[lang]);
+        }
+    }
+    // نضمن 10 أسئلة
+    while (qs.length < 10) {
+        qs.push(lang === 'ar' ? 'سؤال إضافي' : 'Additional question');
+    }
+    return qs.slice(0, 10);
+}
+
+// بناء CAREER_DATA
+const CAREER_DATA = {};
+careerList.forEach(career => {
+    CAREER_DATA[career.id] = {};
+    SUPPORTED_LANGS.forEach(lang => {
+        CAREER_DATA[career.id][lang] = getQuestionsForCareer(career.id, lang);
+    });
+});
+
+const CAREER_LIST = careerList;
+
+// ============================================================
+// 5. الترجمة العامة (i18n) - تحسين شامل
+// ============================================================
+const i18n = {
+    ar: {
+        badge: 'AI Coach v7.0', title: 'المدرب الذكي للمقابلات', subtitle: 'سجّل إجابتك، احصل على تقييم فوري',
+        selectCareer: 'اختر تخصصك المهني', adminBtn: 'إدارة المهن', adminTitle: 'إدارة المهن والأسئلة',
+        newCareerPlaceholder: 'اسم المهنة الجديدة', addCareer: 'إضافة مهنة', newQuestionPlaceholder: 'سؤال جديد',
+        addQuestion: 'إضافة سؤال', questionLabel: 'سؤال المقابلة', repeat: 'إعادة', suggestion: 'نموذج',
+        prepTimer: 'مؤقت', fontToggle: 'تكبير', suggestionTitle: 'نموذج إجابة مقترحة', tip1: 'كن محدداً',
+        tip2: 'استخدم أرقاماً', tip3: 'اربط بالوظيفة', prepLabel: 'ثانية للتحضير', prev: 'السابق', next: 'التالي',
+        record: 'سجّل إجابتك', reset: 'إعادة', transcriptLabel: 'النص المستخلص',
+        transcriptPlaceholder: 'ستظهر كلماتك...', analyze: 'تحليل الأداء', rSpeed: 'سرعة الكلام',
+        rFiller: 'كلمات الحشو', rWords: 'إجمالي الكلمات', rDuration: 'مدة الإجابة', rConfidence: 'نسبة الثقة',
+        feedbackTitle: 'ملاحظات الذكاء الاصطناعي', feedbackPlaceholder: 'قم بالتسجيل أولاً ثم اضغط تحليل.',
+        ready: 'جاهز للتحليل', plansTitle: 'اختر الباقة المناسبة لك',
+        planFreeName: 'مجاني', planFreePeriod: '/ دائماً', planFree1: '5 أسئلة فقط', planFree2: '3 تحليلات يومياً',
+        planFree3: 'دعم 7 لغات', planProName: 'مميز', planProPeriod: '/ شهرياً', planPro1: '10 أسئلة',
+        planPro2: 'تحليل غير محدود', planPro3: 'تقارير PDF', planPro4: 'إضافة مهن وأسئلة',
+        planPremiumName: 'احترافي', planPremiumPeriod: '/ شهرياً', planPremium1: 'كل ميزات المميز',
+        planPremium2: 'لوحة تحكم متقدمة', planPremium3: 'أسئلة مخصصة', planPremium4: 'دعم 24/7',
+        planSubscribe: 'اشترك الآن', planCurrent: 'الحالي', historyTitle: 'جلساتك السابقة',
+        noHistory: 'لا توجد جلسات بعد', disclaimerStrong: 'تنبيه:',
+        disclaimerText: 'نسخة تجريبية، تعمل محلياً في المتصفح.',
+        paymentTitle: '💳 إتمام الدفع', paymentSub: 'أدخل بيانات بطاقتك (Mastercard/Visa)',
+        cardNumberPlaceholder: 'رقم البطاقة', cardExpiryPlaceholder: 'MM/YY', cardCvvPlaceholder: 'CVV',
+        cardNamePlaceholder: 'الاسم على البطاقة', paymentConfirm: 'تأكيد الدفع',
+        paymentNote: '⚠️ سيتم حفظ حالة الاشتراك محلياً.',
+        statusFree: 'مجاني', statusPro: 'مميز', statusPremium: 'احترافي'
+    },
+    en: {
+        badge: 'AI Coach v7.0', title: 'Smart Interview Coach', subtitle: 'Record your answer, get instant AI feedback',
+        selectCareer: 'Select Your Career', adminBtn: 'Manage Careers', adminTitle: 'Manage Careers & Questions',
+        newCareerPlaceholder: 'New career name', addCareer: 'Add Career', newQuestionPlaceholder: 'New question',
+        addQuestion: 'Add Question', questionLabel: 'Interview Question', repeat: 'Repeat', suggestion: 'Sample',
+        prepTimer: 'Timer', fontToggle: 'Font', suggestionTitle: 'Suggested Answer', tip1: 'Be specific',
+        tip2: 'Use numbers', tip3: 'Link to role', prepLabel: 'seconds to prepare', prev: 'Prev', next: 'Next',
+        record: 'Record Answer', reset: 'Reset', transcriptLabel: 'Transcript',
+        transcriptPlaceholder: 'Your words appear here...', analyze: 'Analyze Performance', rSpeed: 'Speech Speed',
+        rFiller: 'Filler Words', rWords: 'Total Words', rDuration: 'Duration', rConfidence: 'Confidence',
+        feedbackTitle: 'AI Feedback', feedbackPlaceholder: 'Record first then analyze.',
+        ready: 'Ready for analysis', plansTitle: 'Choose Your Plan',
+        planFreeName: 'Free', planFreePeriod: '/ forever', planFree1: 'Only 5 Questions', planFree2: '3 analyses/day',
+        planFree3: '7 Languages', planProName: 'Pro', planProPeriod: '/ month', planPro1: '10 Questions',
+        planPro2: 'Unlimited analysis', planPro3: 'PDF reports', planPro4: 'Add Careers & Questions',
+        planPremiumName: 'Premium', planPremiumPeriod: '/ month', planPremium1: 'All Pro features',
+        planPremium2: 'Advanced dashboard', planPremium3: 'Custom questions', planPremium4: '24/7 support',
+        planSubscribe: 'Subscribe Now', planCurrent: 'Current', historyTitle: 'Your Sessions',
+        noHistory: 'No sessions yet', disclaimerStrong: 'Disclaimer:',
+        disclaimerText: 'Demo version, runs locally in browser.',
+        paymentTitle: '💳 Complete Payment', paymentSub: 'Enter your card details (Mastercard/Visa)',
+        cardNumberPlaceholder: 'Card Number', cardExpiryPlaceholder: 'MM/YY', cardCvvPlaceholder: 'CVV',
+        cardNamePlaceholder: 'Name on Card', paymentConfirm: 'Confirm Payment',
+        paymentNote: '⚠️ Subscription status saved locally.',
+        statusFree: 'Free', statusPro: 'Pro', statusPremium: 'Premium'
+    },
+    fr: {
+        badge: 'AI Coach v7.0', title: 'Coach d\'Entretien Intelligent', subtitle: 'Enregistrez votre réponse, obtenez un retour instantané',
+        selectCareer: 'Choisissez votre domaine', adminBtn: 'Gérer les métiers', adminTitle: 'Gérer les métiers et questions',
+        newCareerPlaceholder: 'Nom du nouveau métier', addCareer: 'Ajouter un métier', newQuestionPlaceholder: 'Nouvelle question',
+        addQuestion: 'Ajouter une question', questionLabel: 'Question d\'entretien', repeat: 'Répéter', suggestion: 'Exemple',
+        prepTimer: 'Chrono', fontToggle: 'Police', suggestionTitle: 'Exemple de réponse', tip1: 'Soyez précis',
+        tip2: 'Utilisez des chiffres', tip3: 'Lie au poste', prepLabel: 'secondes pour préparer', prev: 'Précédent', next: 'Suivant',
+        record: 'Enregistrer', reset: 'Réinitialiser', transcriptLabel: 'Transcription',
+        transcriptPlaceholder: 'Vos mots apparaissent ici...', analyze: 'Analyser la performance', rSpeed: 'Vitesse de parole',
+        rFiller: 'Mots de remplissage', rWords: 'Nombre de mots', rDuration: 'Durée', rConfidence: 'Confiance',
+        feedbackTitle: 'Retour AI', feedbackPlaceholder: 'Enregistrez d\'abord puis analysez.',
+        ready: 'Prêt pour l\'analyse', plansTitle: 'Choisissez votre offre',
+        planFreeName: 'Gratuit', planFreePeriod: '/ toujours', planFree1: '5 questions seulement', planFree2: '3 analyses/jour',
+        planFree3: '7 langues', planProName: 'Pro', planProPeriod: '/ mois', planPro1: '10 questions',
+        planPro2: 'Analyses illimitées', planPro3: 'Rapports PDF', planPro4: 'Ajouter des métiers et questions',
+        planPremiumName: 'Premium', planPremiumPeriod: '/ mois', planPremium1: 'Toutes les fonctionnalités Pro',
+        planPremium2: 'Tableau de bord avancé', planPremium3: 'Questions personnalisées', planPremium4: 'Support 24/7',
+        planSubscribe: 'S\'abonner', planCurrent: 'Actuel', historyTitle: 'Vos sessions',
+        noHistory: 'Aucune session', disclaimerStrong: 'Avertissement:',
+        disclaimerText: 'Version de démonstration, fonctionne localement.',
+        paymentTitle: '💳 Paiement', paymentSub: 'Entrez les détails de votre carte (Mastercard/Visa)',
+        cardNumberPlaceholder: 'Numéro de carte', cardExpiryPlaceholder: 'MM/AA', cardCvvPlaceholder: 'CVV',
+        cardNamePlaceholder: 'Nom sur la carte', paymentConfirm: 'Confirmer le paiement',
+        paymentNote: '⚠️ L\'abonnement sera sauvegardé localement.',
+        statusFree: 'Gratuit', statusPro: 'Pro', statusPremium: 'Premium'
+    },
+    es: {
+        badge: 'AI Coach v7.0', title: 'Entrenador de Entrevistas Inteligente', subtitle: 'Graba tu respuesta, obtén feedback instantáneo',
+        selectCareer: 'Selecciona tu campo', adminBtn: 'Gestionar carreras', adminTitle: 'Gestionar carreras y preguntas',
+        newCareerPlaceholder: 'Nombre de la nueva carrera', addCareer: 'Agregar carrera', newQuestionPlaceholder: 'Nueva pregunta',
+        addQuestion: 'Agregar pregunta', questionLabel: 'Pregunta de entrevista', repeat: 'Repetir', suggestion: 'Ejemplo',
+        prepTimer: 'Temporizador', fontToggle: 'Fuente', suggestionTitle: 'Ejemplo de respuesta', tip1: 'Sé específico',
+        tip2: 'Usa números', tip3: 'Vincula al puesto', prepLabel: 'segundos para preparar', prev: 'Anterior', next: 'Siguiente',
+        record: 'Grabar respuesta', reset: 'Reiniciar', transcriptLabel: 'Transcripción',
+        transcriptPlaceholder: 'Tus palabras aparecen aquí...', analyze: 'Analizar rendimiento', rSpeed: 'Velocidad de habla',
+        rFiller: 'Palabras de relleno', rWords: 'Total de palabras', rDuration: 'Duración', rConfidence: 'Confianza',
+        feedbackTitle: 'Feedback IA', feedbackPlaceholder: 'Graba primero y luego analiza.',
+        ready: 'Listo para analizar', plansTitle: 'Elige tu plan',
+        planFreeName: 'Gratis', planFreePeriod: '/ siempre', planFree1: 'Solo 5 preguntas', planFree2: '3 análisis/día',
+        planFree3: '7 idiomas', planProName: 'Pro', planProPeriod: '/ mes', planPro1: '10 preguntas',
+        planPro2: 'Análisis ilimitados', planPro3: 'Informes PDF', planPro4: 'Agregar carreras y preguntas',
+        planPremiumName: 'Premium', planPremiumPeriod: '/ mes', planPremium1: 'Todas las funciones Pro',
+        planPremium2: 'Panel avanzado', planPremium3: 'Preguntas personalizadas', planPremium4: 'Soporte 24/7',
+        planSubscribe: 'Suscribirse', planCurrent: 'Actual', historyTitle: 'Tus sesiones',
+        noHistory: 'Sin sesiones', disclaimerStrong: 'Aviso:',
+        disclaimerText: 'Versión demo, funciona localmente.',
+        paymentTitle: '💳 Completar pago', paymentSub: 'Ingresa los datos de tu tarjeta (Mastercard/Visa)',
+        cardNumberPlaceholder: 'Número de tarjeta', cardExpiryPlaceholder: 'MM/AA', cardCvvPlaceholder: 'CVV',
+        cardNamePlaceholder: 'Nombre en la tarjeta', paymentConfirm: 'Confirmar pago',
+        paymentNote: '⚠️ La suscripción se guardará localmente.',
+        statusFree: 'Gratis', statusPro: 'Pro', statusPremium: 'Premium'
+    },
+    de: {
+        badge: 'AI Coach v7.0', title: 'Intelligenter Interview-Coach', subtitle: 'Nehmen Sie Ihre Antwort auf, erhalten Sie sofortiges KI-Feedback',
+        selectCareer: 'Wählen Sie Ihr Berufsfeld', adminBtn: 'Berufe verwalten', adminTitle: 'Berufe und Fragen verwalten',
+        newCareerPlaceholder: 'Name des neuen Berufs', addCareer: 'Beruf hinzufügen', newQuestionPlaceholder: 'Neue Frage',
+        addQuestion: 'Frage hinzufügen', questionLabel: 'Interview-Frage', repeat: 'Wiederholen', suggestion: 'Beispiel',
+        prepTimer: 'Timer', fontToggle: 'Schriftgröße', suggestionTitle: 'Beispielantwort', tip1: 'Seien Sie spezifisch',
+        tip2: 'Verwenden Sie Zahlen', tip3: 'Beziehen Sie sich auf die Rolle', prepLabel: 'Sekunden zur Vorbereitung',
+        prev: 'Zurück', next: 'Weiter', record: 'Antwort aufnehmen', reset: 'Zurücksetzen',
+        transcriptLabel: 'Transkript', transcriptPlaceholder: 'Ihre Wörter erscheinen hier...',
+        analyze: 'Leistung analysieren', rSpeed: 'Sprechgeschwindigkeit', rFiller: 'Füllwörter',
+        rWords: 'Gesamtwörter', rDuration: 'Dauer', rConfidence: 'Selbstvertrauen',
+        feedbackTitle: 'KI-Feedback', feedbackPlaceholder: 'Nehmen Sie zuerst auf, dann analysieren.',
+        ready: 'Bereit zur Analyse', plansTitle: 'Wählen Sie Ihren Plan',
+        planFreeName: 'Kostenlos', planFreePeriod: '/ für immer', planFree1: 'Nur 5 Fragen', planFree2: '3 Analysen/Tag',
+        planFree3: '7 Sprachen', planProName: 'Pro', planProPeriod: '/ Monat', planPro1: '10 Fragen',
+        planPro2: 'Unbegrenzte Analysen', planPro3: 'PDF-Berichte', planPro4: 'Berufe und Fragen hinzufügen',
+        planPremiumName: 'Premium', planPremiumPeriod: '/ Monat', planPremium1: 'Alle Pro-Funktionen',
+        planPremium2: 'Erweiterte Dashboard', planPremium3: 'Benutzerdefinierte Fragen', planPremium4: '24/7 Support',
+        planSubscribe: 'Jetzt abonnieren', planCurrent: 'Aktuell', historyTitle: 'Ihre Sitzungen',
+        noHistory: 'Keine Sitzungen', disclaimerStrong: 'Hinweis:',
+        disclaimerText: 'Demo-Version, läuft lokal im Browser.',
+        paymentTitle: '💳 Zahlung', paymentSub: 'Geben Sie Ihre Kartendaten ein (Mastercard/Visa)',
+        cardNumberPlaceholder: 'Kartennummer', cardExpiryPlaceholder: 'MM/JJ', cardCvvPlaceholder: 'CVV',
+        cardNamePlaceholder: 'Name auf der Karte', paymentConfirm: 'Zahlung bestätigen',
+        paymentNote: '⚠️ Abonnement wird lokal gespeichert.',
+        statusFree: 'Kostenlos', statusPro: 'Pro', statusPremium: 'Premium'
+    },
+    pt: {
+        badge: 'AI Coach v7.0', title: 'Treinador de Entrevistas Inteligente', subtitle: 'Grave sua resposta, obtenha feedback instantâneo',
+        selectCareer: 'Selecione sua área', adminBtn: 'Gerenciar carreiras', adminTitle: 'Gerenciar carreiras e perguntas',
+        newCareerPlaceholder: 'Nome da nova carreira', addCareer: 'Adicionar carreira', newQuestionPlaceholder: 'Nova pergunta',
+        addQuestion: 'Adicionar pergunta', questionLabel: 'Pergunta da entrevista', repeat: 'Repetir', suggestion: 'Exemplo',
+        prepTimer: 'Temporizador', fontToggle: 'Fonte', suggestionTitle: 'Exemplo de resposta', tip1: 'Seja específico',
+        tip2: 'Use números', tip3: 'Vincule à função', prepLabel: 'segundos para preparar', prev: 'Anterior', next: 'Próximo',
+        record: 'Gravar resposta', reset: 'Reiniciar', transcriptLabel: 'Transcrição',
+        transcriptPlaceholder: 'Suas palavras aparecem aqui...', analyze: 'Analisar desempenho', rSpeed: 'Velocidade da fala',
+        rFiller: 'Palavras de preenchimento', rWords: 'Total de palavras', rDuration: 'Duração', rConfidence: 'Confiança',
+        feedbackTitle: 'Feedback IA', feedbackPlaceholder: 'Grave primeiro e depois analise.',
+        ready: 'Pronto para análise', plansTitle: 'Escolha seu plano',
+        planFreeName: 'Grátis', planFreePeriod: '/ para sempre', planFree1: 'Apenas 5 perguntas', planFree2: '3 análises/dia',
+        planFree3: '7 idiomas', planProName: 'Pro', planProPeriod: '/ mês', planPro1: '10 perguntas',
+        planPro2: 'Análises ilimitadas', planPro3: 'Relatórios PDF', planPro4: 'Adicionar carreiras e perguntas',
+        planPremiumName: 'Premium', planPremiumPeriod: '/ mês', planPremium1: 'Todos os recursos Pro',
+        planPremium2: 'Painel avançado', planPremium3: 'Perguntas personalizadas', planPremium4: 'Suporte 24/7',
+        planSubscribe: 'Assinar', planCurrent: 'Atual', historyTitle: 'Suas sessões',
+        noHistory: 'Nenhuma sessão', disclaimerStrong: 'Aviso:',
+        disclaimerText: 'Versão demo, funciona localmente.',
+        paymentTitle: '💳 Pagamento', paymentSub: 'Insira os dados do seu cartão (Mastercard/Visa)',
+        cardNumberPlaceholder: 'Número do cartão', cardExpiryPlaceholder: 'MM/AA', cardCvvPlaceholder: 'CVV',
+        cardNamePlaceholder: 'Nome no cartão', paymentConfirm: 'Confirmar pagamento',
+        paymentNote: '⚠️ A assinatura será salva localmente.',
+        statusFree: 'Grátis', statusPro: 'Pro', statusPremium: 'Premium'
+    },
+    tr: {
+        badge: 'AI Coach v7.0', title: 'Akıllı Mülakat Koçu', subtitle: 'Cevabınızı kaydedin, anında geri bildirim alın',
+        selectCareer: 'Kariyer Alanınızı Seçin', adminBtn: 'Kariyerleri Yönet', adminTitle: 'Kariyer ve Soruları Yönet',
+        newCareerPlaceholder: 'Yeni kariyer adı', addCareer: 'Kariyer Ekle', newQuestionPlaceholder: 'Yeni soru',
+        addQuestion: 'Soru Ekle', questionLabel: 'Mülakat Sorusu', repeat: 'Tekrarla', suggestion: 'Örnek',
+        prepTimer: 'Zamanlayıcı', fontToggle: 'Yazı Boyutu', suggestionTitle: 'Önerilen Örnek Cevap', tip1: 'Spesifik olun',
+        tip2: 'Rakamlar kullanın', tip3: 'Rolle bağlantı kurun', prepLabel: 'saniye hazırlık', prev: 'Önceki', next: 'Sonraki',
+        record: 'Cevabı Kaydet', reset: 'Sıfırla', transcriptLabel: 'Canlı Transkript',
+        transcriptPlaceholder: 'Kelimeleriniz burada görünür...', analyze: 'Performansı Analiz Et', rSpeed: 'Konuşma Hızı',
+        rFiller: 'Dolgu Kelimeleri', rWords: 'Toplam Kelime', rDuration: 'Süre', rConfidence: 'Özgüven',
+        feedbackTitle: 'Yapay Zeka Geri Bildirimi', feedbackPlaceholder: 'Önce kaydedin, sonra analiz edin.',
+        ready: 'Analiz için hazır', plansTitle: 'Planınızı Seçin',
+        planFreeName: 'Ücretsiz', planFreePeriod: '/ sonsuza kadar', planFree1: 'Sadece 5 Soru', planFree2: 'Günde 3 analiz',
+        planFree3: '7 Dil', planProName: 'Pro', planProPeriod: '/ ay', planPro1: '10 Soru',
+        planPro2: 'Sınırsız analiz', planPro3: 'PDF raporları', planPro4: 'Kariyer ve Soru Ekle',
+        planPremiumName: 'Premium', planPremiumPeriod: '/ ay', planPremium1: 'Tüm Pro özellikleri',
+        planPremium2: 'Gelişmiş gösterge paneli', planPremium3: 'Özel sorular', planPremium4: '7/24 destek',
+        planSubscribe: 'Abone Ol', planCurrent: 'Mevcut', historyTitle: 'Oturumlarınız',
+        noHistory: 'Henüz oturum yok', disclaimerStrong: 'Uyarı:',
+        disclaimerText: 'Demo sürümü, tarayıcıda yerel çalışır.',
+        paymentTitle: '💳 Ödeme', paymentSub: 'Kart bilgilerinizi girin (Mastercard/Visa)',
+        cardNumberPlaceholder: 'Kart Numarası', cardExpiryPlaceholder: 'AA/YY', cardCvvPlaceholder: 'CVV',
+        cardNamePlaceholder: 'Kart Üzerindeki İsim', paymentConfirm: 'Ödemeyi Onayla',
+        paymentNote: '⚠️ Abonelik yerel olarak kaydedilecektir.',
+        statusFree: 'Ücretsiz', statusPro: 'Pro', statusPremium: 'Premium'
+    }
+};
+
+function t(key) { return (i18n[currentLang] && i18n[currentLang][key]) ? i18n[currentLang][key] : key; }
+
+// ============================================================
+// 6. باقي كود التطبيق (الوظائف الأساسية)
+// ============================================================
+let currentLang = 'ar';
+let currentCareer = careerList[0].id;
+let currentIndex = 0;
+let isRecording = false;
+let timerInterval = null;
+let seconds = 0;
+let mediaRecorder = null;
+let audioChunks = [];
+let transcript = '';
+let sessionHistory = [];
+let audioContext = null;
+let analyser = null;
+let dataArray = null;
+let animationFrame = null;
+let isWaveRunning = false;
+let recognition = null;
+let prepTimerInterval = null;
+let prepSeconds = 30;
+let isPrepRunning = false;
+let isLargeText = false;
+let favorites = [];
+let isAdminOpen = false;
+let userPlan = 'free';
+
+// عناصر DOM
+const careerSelect = document.getElementById('careerSelect');
+const questionText = document.getElementById('questionText');
+const questionCounter = document.getElementById('questionCounter');
+const recordBtn = document.getElementById('recordBtn');
+const resetBtn = document.getElementById('resetBtn');
+const nextQBtn = document.getElementById('nextQBtn');
+const prevQBtn = document.getElementById('prevQBtn');
+const timerDisplay = document.getElementById('timerDisplay');
+const transcriptText = document.getElementById('transcriptText');
+const analyzeBtn = document.getElementById('analyzeBtn');
+const resultsArea = document.getElementById('resultsArea');
+const speedResult = document.getElementById('speedResult');
+const fillerResult = document.getElementById('fillerResult');
+const wordsResult = document.getElementById('wordsResult');
+const durationResult = document.getElementById('durationResult');
+const confidenceResult = document.getElementById('confidenceResult');
+const feedbackText = document.getElementById('feedbackText');
+const badgeContainer = document.getElementById('badgeContainer');
+const historyList = document.getElementById('historyList');
+const waveContainer = document.getElementById('waveContainer');
+const canvas = document.getElementById('waveCanvas');
+const ctx = canvas.getContext('2d');
+const langSelect = document.getElementById('langSelect');
+const repeatBtn = document.getElementById('repeatBtn');
+const suggestionBtn = document.getElementById('suggestionBtn');
+const suggestionBox = document.getElementById('suggestionBox');
+const suggestionText = document.getElementById('suggestionText');
+const tipsContainer = document.getElementById('tipsContainer');
+const prepTimerBtn = document.getElementById('prepTimerBtn');
+const prepTimer = document.getElementById('prepTimer');
+const prepCountdown = document.getElementById('prepCountdown');
+const fontToggleBtn = document.getElementById('fontToggleBtn');
+const favoriteBtn = document.getElementById('favoriteBtn');
+const adminToggleBtn = document.getElementById('adminToggleBtn');
+const adminPanel = document.getElementById('adminPanel');
+const newCareerName = document.getElementById('newCareerName');
+const newCareerCategory = document.getElementById('newCareerCategory');
+const addCareerBtn = document.getElementById('addCareerBtn');
+const newQuestionInput = document.getElementById('newQuestionInput');
+const addQuestionBtn = document.getElementById('addQuestionBtn');
+const adminQuestionsList = document.getElementById('adminQuestionsList');
+const paymentModal = document.getElementById('paymentModal');
+const closePaymentBtn = document.getElementById('closePaymentBtn');
+const confirmPaymentBtn = document.getElementById('confirmPaymentBtn');
+const plansGrid = document.getElementById('plansGrid');
+const planStatus = document.getElementById('planStatus');
+const cardNumber = document.getElementById('cardNumber');
+const cardExpiry = document.getElementById('cardExpiry');
+const cardCvv = document.getElementById('cardCvv');
+const cardName = document.getElementById('cardName');
+
+// ============================================================
+// 7. الوظائف الأساسية
+// ============================================================
+function updateUILanguage() {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (key) el.textContent = t(key);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (key) el.placeholder = t(key);
+    });
+    populateCareerSelect();
+    renderPlans();
+    updatePlanStatus();
+    loadQuestion(currentIndex);
+    updatePlaceholder();
+    renderHistory();
+    langSelect.value = currentLang;
+    adminToggleBtn.disabled = (userPlan === 'free');
+}
+
+function updatePlaceholder() {
+    if (transcriptText.querySelector('.placeholder')) {
+        transcriptText.innerHTML = `<span class="placeholder">${t('transcriptPlaceholder')}</span>`;
+    }
+    if (!feedbackText.textContent || feedbackText.textContent.includes('قم بالتسجيل') ||
+        feedbackText.textContent.includes('Record first') || feedbackText.textContent.includes('Enregistrez') ||
+        feedbackText.textContent.includes('Graba') || feedbackText.textContent.includes('Nehmen Sie') ||
+        feedbackText.textContent.includes('Grave') || feedbackText.textContent.includes('Önce')) {
+        feedbackText.textContent = t('feedbackPlaceholder');
+    }
+    document.querySelector('.badge').innerHTML = `<i class="fas fa-microchip"></i> ${t('badge')}`;
+}
+
+function updatePlanStatus() {
+    const statusMap = { free: 'statusFree', pro: 'statusPro', premium: 'statusPremium' };
+    const statusKey = statusMap[userPlan] || 'statusFree';
+    planStatus.innerHTML = `<i class="fas fa-crown"></i> ${t(statusKey)}`;
+}
+
+function populateCareerSelect() {
+    careerSelect.innerHTML = '';
+    const categories = {};
+    CAREER_LIST.forEach(career => {
+        if (!categories[career.category]) categories[career.category] = [];
+        categories[career.category].push(career);
+    });
+    for (const cat in categories) {
+        const group = document.createElement('optgroup');
+        group.label = cat;
+        categories[cat].forEach(career => {
+            const option = document.createElement('option');
+            option.value = career.id;
+            const labelKey = `label${currentLang.charAt(0).toUpperCase() + currentLang.slice(1)}`;
+            const label = career[labelKey] || career.labelAr;
+            option.textContent = label;
+            if (career.id === currentCareer) option.selected = true;
+            group.appendChild(option);
+        });
+        careerSelect.appendChild(group);
+    }
+}
+
+function getCurrentQuestions() {
+    const data = CAREER_DATA[currentCareer];
+    if (!data) return [];
+    const qs = data[currentLang] || data.ar || [];
+    const limit = (userPlan === 'free') ? 5 : 10;
+    return qs.slice(0, limit);
+}
+
+function loadQuestion(index) {
+    const questions = getCurrentQuestions();
+    if (questions.length === 0) {
+        questionText.textContent = 'لا توجد أسئلة';
+        questionCounter.textContent = '0 / 0';
+        return;
+    }
+    if (index >= questions.length) index = 0;
+    if (index < 0) index = questions.length - 1;
+    currentIndex = index;
+    questionText.textContent = questions[index];
+    const total = questions.length;
+    questionCounter.textContent = `${currentLang === 'ar' ? 'السؤال' : 'Question'} ${index+1} ${currentLang === 'ar' ? 'من' : 'of'} ${total}`;
+    resultsArea.style.display = 'none';
+    transcriptText.innerHTML = `<span class="placeholder">${t('transcriptPlaceholder')}</span>`;
+    stopTimer();
+    seconds = 0;
+    timerDisplay.textContent = '00:00';
+    stopWaveVisualization();
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    waveContainer.classList.remove('active-wave');
+    if (isRecording) stopRecording();
+    recordBtn.classList.remove('recording');
+    recordBtn.innerHTML = `<i class="fas fa-circle"></i> ${t('record')}`;
+    recordBtn.disabled = false;
+    analyzeBtn.disabled = false;
+    transcript = '';
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+    stopSpeechRecognition();
+    suggestionBox.style.display = 'none';
+    stopPrepTimer();
+    updateFavoriteIcon();
+    isLargeText = false;
+    questionText.classList.remove('large-text');
+    updateAdminQuestionsList();
+}
+
+function updateAdminQuestionsList() {
+    const questions = getCurrentQuestions();
+    adminQuestionsList.innerHTML = '';
+    questions.forEach((q, idx) => {
+        const div = document.createElement('div');
+        div.className = 'q-item';
+        div.innerHTML = `<span>${idx+1}. ${q.substring(0,50)}${q.length>50?'...':''}</span><button onclick="removeQuestion(${idx})"><i class="fas fa-trash"></i></button>`;
+        adminQuestionsList.appendChild(div);
+    });
+}
+
+// ============================================================
+// 8. إضافة وحذف (للمشتركين فقط)
+// ============================================================
+addCareerBtn.addEventListener('click', function() {
+    if (userPlan === 'free') { alert(t('subscribeRequired') || '⚠️ الاشتراك مطلوب لإضافة مهن جديدة.'); return; }
+    const name = newCareerName.value.trim();
+    if (!name) { alert('الرجاء إدخال اسم المهنة'); return; }
+    const category = newCareerCategory.value;
+    const id = name.toLowerCase().replace(/\s+/g,'_') + '_' + Date.now();
+    const newCareer = { id, category, labelAr: name, labelEn: name };
+    SUPPORTED_LANGS.forEach(lang => {
+        if (lang !== 'ar' && lang !== 'en') newCareer[`label${lang.charAt(0).toUpperCase() + lang.slice(1)}`] = name + ` (${lang})`;
+    });
+    CAREER_LIST.push(newCareer);
+    CAREER_DATA[id] = {};
+    SUPPORTED_LANGS.forEach(lang => {
+        CAREER_DATA[id][lang] = ['سؤال جديد'];
+    });
+    newCareerName.value = '';
+    populateCareerSelect();
+    careerSelect.value = id;
+    currentCareer = id;
+    loadQuestion(0);
+    updateAdminQuestionsList();
+    alert(`✅ تم إضافة المهنة: ${name} (${category})`);
+});
+
+addQuestionBtn.addEventListener('click', function() {
+    if (userPlan === 'free') { alert(t('subscribeRequired') || '⚠️ الاشتراك مطلوب لإضافة أسئلة.'); return; }
+    const q = newQuestionInput.value.trim();
+    if (!q) { alert('الرجاء إدخال السؤال'); return; }
+    if (!CAREER_DATA[currentCareer]) CAREER_DATA[currentCareer] = {};
+    if (!CAREER_DATA[currentCareer][currentLang]) CAREER_DATA[currentCareer][currentLang] = [];
+    CAREER_DATA[currentCareer][currentLang].push(q);
+    newQuestionInput.value = '';
+    loadQuestion(currentIndex);
+    updateAdminQuestionsList();
+});
+
+window.removeQuestion = function(index) {
+    if (userPlan === 'free') { alert(t('subscribeRequired') || '⚠️ الاشتراك مطلوب لحذف الأسئلة.'); return; }
+    if (!CAREER_DATA[currentCareer]) return;
+    if (!CAREER_DATA[currentCareer][currentLang]) return;
+    CAREER_DATA[currentCareer][currentLang].splice(index, 1);
+    loadQuestion(0);
+    updateAdminQuestionsList();
+};
+
+adminToggleBtn.addEventListener('click', function() {
+    if (userPlan === 'free') { alert(t('subscribeRequired') || '⚠️ الاشتراك مطلوب للوصول إلى إدارة المهن.'); return; }
+    isAdminOpen = !isAdminOpen;
+    adminPanel.classList.toggle('open');
+    if (isAdminOpen) updateAdminQuestionsList();
+});
+
+// ============================================================
+// 9. التسجيل والصوت
+// ============================================================
+recordBtn.addEventListener('click', function() {
+    if (isRecording) { stopRecording(); } else { startRecording(); }
+});
+
+async function startRecording() {
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+        mediaRecorder.onstop = () => { stream.getTracks().forEach(t => t.stop()); };
+        mediaRecorder.start();
+        isRecording = true;
+        recordBtn.classList.add('recording');
+        recordBtn.innerHTML = `<i class="fas fa-square"></i> ${currentLang === 'ar' ? 'إيقاف التسجيل' : 'Stop Recording'}`;
+        waveContainer.classList.add('active-wave');
+        startTimer();
+        startWaveVisualization(stream);
+        startSpeechRecognition();
+    } catch(err) {
+        alert('الرجاء السماح بالوصول إلى الميكروفون.');
+        console.error(err);
+    }
+}
+
+function stopRecording() {
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+    isRecording = false;
+    recordBtn.classList.remove('recording');
+    recordBtn.innerHTML = `<i class="fas fa-circle"></i> ${t('record')}`;
+    waveContainer.classList.remove('active-wave');
+    stopTimer();
+    stopWaveVisualization();
+    stopSpeechRecognition();
+    if (!transcript || transcript.trim().length < 2) {
+        transcriptText.innerHTML = `<span class="placeholder">⏸️ ${currentLang === 'ar' ? 'تم إيقاف التسجيل.' : 'Recording stopped.'}</span>`;
+    } else {
+        transcriptText.innerHTML = transcript;
+    }
+}
+
+function startTimer() {
+    seconds = 0;
+    timerInterval = setInterval(() => {
+        seconds++;
+        const m = String(Math.floor(seconds/60)).padStart(2,'0');
+        const s = String(seconds%60).padStart(2,'0');
+        timerDisplay.textContent = `${m}:${s}`;
+    }, 1000);
+}
+
+function stopTimer() { clearInterval(timerInterval); }
+
+// ============================================================
+// 10. التعرف على الصوت
+// ============================================================
+function startSpeechRecognition() {
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        transcriptText.innerHTML = `<span class="placeholder">⚠️ متصفحك لا يدعم التعرف الصوتي.</span>`;
+        return;
+    }
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SR();
+    const langMap = { ar:'ar-SA', en:'en-US', fr:'fr-FR', es:'es-ES', de:'de-DE', pt:'pt-PT', tr:'tr-TR' };
+    recognition.lang = langMap[currentLang] || 'ar-SA';
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    transcript = '';
+    recognition.onresult = (event) => {
+        let interim = '', final = '';
+        for (let i=event.resultIndex; i<event.results.length; i++) {
+            const text = event.results[i][0].transcript;
+            if (event.results[i].isFinal) final += text + ' ';
+            else interim += text;
+        }
+        if (final) transcript += final;
+        const display = transcript + (interim ? ` (${currentLang === 'ar' ? 'جاري...' : 'ongoing...'}) ${interim}` : '');
+        transcriptText.innerHTML = display || `<span class="placeholder">${currentLang === 'ar' ? 'جاري الاستماع ...' : 'Listening ...'}</span>`;
+    };
+    recognition.onerror = (e) => {
+        if (e.error === 'not-allowed') {
+            transcriptText.innerHTML = `<span class="placeholder">❌ تم رفض الميكروفون.</span>`;
+        }
+    };
+    recognition.onend = () => { if (isRecording) { try { recognition.start(); } catch(e) {} } };
+    try { recognition.start(); } catch(e) {}
+}
+
+function stopSpeechRecognition() { if (recognition) { try { recognition.stop(); } catch(e) {} } }
+
+// ============================================================
+// 11. الموجة
+// ============================================================
+function startWaveVisualization(stream) {
+    if (!audioContext) audioContext = new(window.AudioContext || window.webkitAudioContext)();
+    const source = audioContext.createMediaStreamSource(stream);
+    analyser = audioContext.createAnalyser();
+    analyser.fftSize = 256;
+    source.connect(analyser);
+    dataArray = new Uint8Array(analyser.fftSize);
+    isWaveRunning = true;
+    drawWave();
+}
+
+function drawWave() {
+    if (!isWaveRunning || !analyser) return;
+    const W = canvas.width, H = canvas.height;
+    analyser.getByteTimeDomainData(dataArray);
+    ctx.fillStyle = '#0a0f1a';
+    ctx.fillRect(0,0,W,H);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#818cf8';
+    ctx.shadowBlur = 20;
+    ctx.shadowColor = '#818cf8';
+    ctx.beginPath();
+    const slice = W / dataArray.length;
+    let x = 0;
+    for (let i=0; i<dataArray.length; i++) {
+        const v = dataArray[i] / 128.0;
+        const y = (v * H) / 2;
+        if (i===0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+        x += slice;
+    }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    animationFrame = requestAnimationFrame(drawWave);
+}
+
+function stopWaveVisualization() {
+    isWaveRunning = false;
+    if (animationFrame) { cancelAnimationFrame(animationFrame); animationFrame = null; }
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = '#0a0f1a';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+}
+
+function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = rect.width || 600;
+    canvas.height = rect.height || 80;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+// ============================================================
+// 12. أدوات السؤال
+// ============================================================
+repeatBtn.addEventListener('click', function() {
+    const text = questionText.textContent;
+    questionText.style.opacity = '0.5';
+    setTimeout(() => { questionText.textContent = text; questionText.style.opacity = '1'; }, 100);
+    if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        const langMap = { ar:'ar-SA', en:'en-US', fr:'fr-FR', es:'es-ES', de:'de-DE', pt:'pt-PT', tr:'tr-TR' };
+        utterance.lang = langMap[currentLang] || 'ar-SA';
+        speechSynthesis.speak(utterance);
+    }
+});
+
+suggestionBtn.addEventListener('click', function() {
+    if (suggestionBox.style.display === 'block') { suggestionBox.style.display = 'none'; return; }
+    const samples = {
+        ar: ['أهلاً، أنا [اسمك]، لدي خبرة في هذا المجال. أتمتع بمهارات قيادية وحل المشكلات.'],
+        en: ['Hello, I\'m [Your Name], I have experience in this field. I have strong leadership and problem-solving skills.'],
+        fr: ['Bonjour, je suis [Votre Nom], j\'ai de l\'expérience dans ce domaine.'],
+        es: ['Hola, soy [Tu Nombre], tengo experiencia en este campo.'],
+        de: ['Hallo, ich bin [Ihr Name], ich habe Erfahrung in diesem Bereich.'],
+        pt: ['Olá, sou [Seu Nome], tenho experiência nesta área.'],
+        tr: ['Merhaba, ben [Adınız], bu alanda deneyimim var.']
+    };
+    const tipsMap = {
+        ar: ['💡 كن محدداً', '📊 استخدم أرقاماً', '🎯 اربط بالوظيفة'],
+        en: ['💡 Be specific', '📊 Use numbers', '🎯 Link to role'],
+        fr: ['💡 Soyez précis', '📊 Utilisez des chiffres', '🎯 Liez au poste'],
+        es: ['💡 Sé específico', '📊 Usa números', '🎯 Vincula al puesto'],
+        de: ['💡 Seien Sie spezifisch', '📊 Verwenden Sie Zahlen', '🎯 Beziehen Sie sich auf die Rolle'],
+        pt: ['💡 Seja específico', '📊 Use números', '🎯 Vincule à função'],
+        tr: ['💡 Spesifik olun', '📊 Rakamlar kullanın', '🎯 Rolle bağlantı kurun']
+    };
+    const tips = tipsMap[currentLang] || tipsMap.en;
+    const sample = samples[currentLang] || samples.en;
+    suggestionText.textContent = sample[0];
+    tipsContainer.innerHTML = tips.map(t => `<span>${t}</span>`).join('');
+    suggestionBox.style.display = 'block';
+});
+
+prepTimerBtn.addEventListener('click', function() {
+    if (isPrepRunning) { stopPrepTimer(); return; }
+    startPrepTimer();
+});
+
+function startPrepTimer() {
+    isPrepRunning = true;
+    prepSeconds = 30;
+    prepTimer.style.display = 'block';
+    prepCountdown.textContent = prepSeconds;
+    prepTimerBtn.classList.add('active-tool');
+    prepTimerInterval = setInterval(() => {
+        prepSeconds--;
+        prepCountdown.textContent = prepSeconds;
+        if (prepSeconds <= 0) {
+            stopPrepTimer();
+            alert('⏰ انتهى الوقت!');
+        }
+    }, 1000);
+}
+
+function stopPrepTimer() {
+    isPrepRunning = false;
+    clearInterval(prepTimerInterval);
+    prepTimer.style.display = 'none';
+    prepTimerBtn.classList.remove('active-tool');
+}
+
+fontToggleBtn.addEventListener('click', function() {
+    isLargeText = !isLargeText;
+    questionText.classList.toggle('large-text');
+    fontToggleBtn.classList.toggle('active-tool');
+});
+
+favoriteBtn.addEventListener('click', function() {
+    const q = questionText.textContent;
+    const idx = favorites.indexOf(q);
+    if (idx > -1) { favorites.splice(idx,1); } else { favorites.push(q); }
+    updateFavoriteIcon();
+    try { localStorage.setItem('interview_favorites_'+currentLang, JSON.stringify(favorites)); } catch(e) {}
+});
+
+function updateFavoriteIcon() {
+    const q = questionText.textContent;
+    favoriteBtn.innerHTML = favorites.includes(q) ? '<i class="fas fa-star" style="color:#fbbf24;"></i>' : '<i class="far fa-star"></i>';
+}
+
+function loadFavorites() {
+    try { const stored = localStorage.getItem('interview_favorites_'+currentLang); if (stored) favorites = JSON.parse(stored); } catch(e) { favorites = []; }
+    updateFavoriteIcon();
+}
+
+nextQBtn.addEventListener('click', function() {
+    if (isRecording) stopRecording();
+    const qs = getCurrentQuestions();
+    if (qs.length === 0) return;
+    currentIndex = (currentIndex + 1) % qs.length;
+    loadQuestion(currentIndex);
+});
+
+prevQBtn.addEventListener('click', function() {
+    if (isRecording) stopRecording();
+    const qs = getCurrentQuestions();
+    if (qs.length === 0) return;
+    currentIndex = (currentIndex - 1 + qs.length) % qs.length;
+    loadQuestion(currentIndex);
+});
+
+resetBtn.addEventListener('click', function() {
+    if (isRecording) stopRecording();
+    transcript = '';
+    transcriptText.innerHTML = `<span class="placeholder">${t('transcriptPlaceholder')}</span>`;
+    seconds = 0;
+    timerDisplay.textContent = '00:00';
+    resultsArea.style.display = 'none';
+    stopWaveVisualization();
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    waveContainer.classList.remove('active-wave');
+    stopPrepTimer();
+});
+
+// ============================================================
+// 13. التحليل مع حفظ التاريخ
+// ============================================================
+analyzeBtn.addEventListener('click', function() {
+    const cleanText = transcript.trim();
+    if (!cleanText || cleanText.length < 3) {
+        alert('⚠️ لا يوجد نص مسجل!');
+        return;
+    }
+
+    const wordCount = cleanText.split(/\s+/).filter(w => w.length > 1).length;
+    const durationMinutes = seconds / 60;
+    const speed = durationMinutes > 0 ? Math.round(wordCount / durationMinutes) : 0;
+
+    const fillerPattern = /(أمم|آه|يعني|مثل|أه|حسناً|طيب|إيه|آآه|ممم|حشو|على فكرة|بصراحة|أظن|um|ah|uh|like|you know|actually|basically|so|well|ok|right|euh|bah|en fait|tu vois|pues|bueno|este|o sea|digamos|äh|also|sozusagen|hmm|como|tipo|então|aí|yani|şey|işte|eğer)/gi;
+    const matches = cleanText.match(fillerPattern);
+    const fillerCount = matches ? matches.length : 0;
+
+    let confidence = 50;
+    if (speed >= 80 && speed <= 160) confidence += 20;
+    else if (speed > 160) confidence -= 10;
+    else if (speed < 80 && speed > 30) confidence -= 5;
+    if (fillerCount <= 2) confidence += 15;
+    else if (fillerCount > 5) confidence -= 15;
+    if (wordCount >= 40 && wordCount <= 120) confidence += 15;
+    else if (wordCount < 20) confidence -= 10;
+    confidence = Math.min(98, Math.max(20, confidence));
+
+    resultsArea.style.display = 'block';
+    const speedLabel = currentLang === 'ar' ? 'ك/د' : 'w/m';
+    speedResult.innerHTML = `${speed} <span style="font-size:0.8rem;color:#64748b;">${speedLabel}</span>`;
+    fillerResult.textContent = fillerCount;
+    wordsResult.textContent = wordCount;
+    const m = String(Math.floor(seconds/60)).padStart(2,'0');
+    const s = String(seconds%60).padStart(2,'0');
+    durationResult.textContent = `${m}:${s}`;
+    confidenceResult.textContent = `${confidence}%`;
+
+    let feedback = '';
+    const badges = [];
+
+    if (speed < 80) { feedback += '🐢 سرعة كلامك بطيئة جداً.'; badges.push('<span class="danger">🐢 بطيء</span>'); }
+    else if (speed > 160) { feedback += '⚡ سرعة كلامك سريعة جداً.'; badges.push('<span class="danger">⚡ سريع</span>'); }
+    else { feedback += '✅ سرعة كلامك مثالية.'; badges.push('<span class="success">✅ مثالي</span>'); }
+
+    if (fillerCount > 3) { feedback += ` 🔴 استخدمت كلمات حشو (${fillerCount} مرة).`; badges.push('<span class="danger">🔁 حشو عالي</span>'); }
+    else { feedback += ' 🟢 كلمات الحشو منخفضة.'; badges.push('<span class="success">🧠 حشو منخفض</span>'); }
+
+    if (wordCount < 30) { feedback += ' 📉 إجابتك قصيرة جداً.'; badges.push('<span class="warning">📄 قصير</span>'); }
+    else if (wordCount > 150) { feedback += ' 📈 إجابتك طويلة جداً.'; badges.push('<span class="warning">📚 طويل</span>'); }
+    else { feedback += ' 📝 طول الإجابة مناسب.'; badges.push('<span class="success">⚖️ مثالي</span>'); }
+
+    feedback += ' 💡 نصيحة: ركّز على الهيكلة (مقدمة - عرض - خاتمة).';
+    feedbackText.textContent = feedback;
+    badgeContainer.innerHTML = badges.join(' ');
+
+    const historyItem = {
+        question: questionText.textContent,
+        speed: speed,
+        words: wordCount,
+        fillers: fillerCount,
+        date: new Date().toLocaleString(),
+        confidence: confidence
+    };
+    sessionHistory.unshift(historyItem);
+    try { localStorage.setItem('interview_history', JSON.stringify(sessionHistory)); } catch(e) {}
+    renderHistory();
+});
+
+// ============================================================
+// 14. التاريخ
+// ============================================================
+function renderHistory() {
+    if (sessionHistory.length === 0) {
+        historyList.innerHTML = `<div class="history-item"><span class="h-text">${t('noHistory')}</span></div>`;
+        return;
+    }
+    let html = '';
+    sessionHistory.slice(0, 6).forEach(item => {
+        const score = (item.speed >= 80 && item.speed <= 160 && item.fillers <= 2) ? '⭐ ممتاز' : '📈 يحتاج تحسين';
+        html += `<div class="history-item"><span class="h-text">${item.question.substring(0,35)}...</span><span class="h-score">${item.words} كلمة · ${score}</span></div>`;
+    });
+    historyList.innerHTML = html;
+}
+
+// ============================================================
+// 15. تبديل اللغة
+// ============================================================
+langSelect.addEventListener('change', function() {
+    const newLang = this.value;
+    if (newLang !== currentLang) {
+        currentLang = newLang;
+        loadFavorites();
+        updateUILanguage();
+        loadQuestion(currentIndex);
+    }
+});
+
+// ============================================================
+// 16. باقات الاشتراك
+// ============================================================
+function renderPlans() {
+    const plans = [
+        {
+            id: 'free',
+            name: t('planFreeName'),
+            price: '0$',
+            period: t('planFreePeriod'),
+            features: [t('planFree1'), t('planFree2'), t('planFree3')],
+            popular: false,
+            btnText: userPlan === 'free' ? '✅ ' + t('planCurrent') : t('planSubscribe'),
+            btnClass: userPlan === 'free' ? '' : '',
+            action: 'free'
+        },
+        {
+            id: 'pro',
+            name: t('planProName'),
+            price: '5$',
+            period: t('planProPeriod'),
+            features: [t('planPro1'), t('planPro2'), t('planPro3'), t('planPro4')],
+            popular: true,
+            btnText: userPlan === 'pro' ? '✅ ' + t('planCurrent') : t('planSubscribe'),
+            btnClass: userPlan === 'pro' ? '' : 'primary',
+            action: 'pro'
+        },
+        {
+            id: 'premium',
+            name: t('planPremiumName'),
+            price: '14.99$',
+            period: t('planPremiumPeriod'),
+            features: [t('planPremium1'), t('planPremium2'), t('planPremium3'), t('planPremium4')],
+            popular: false,
+            btnText: userPlan === 'premium' ? '✅ ' + t('planCurrent') : t('planSubscribe'),
+            btnClass: userPlan === 'premium' ? '' : 'primary',
+            action: 'premium'
+        }
+    ];
+
+    plansGrid.innerHTML = '';
+    plans.forEach(plan => {
+        const card = document.createElement('div');
+        card.className = `plan-card ${plan.popular ? 'popular' : ''}`;
+        card.innerHTML = `
+            <div class="plan-name">${plan.name}</div>
+            <div class="plan-price">${plan.price} <span>${plan.period}</span></div>
+            <ul class="plan-features">${plan.features.map(f => `<li><i class="fas fa-check"></i> ${f}</li>`).join('')}</ul>
+            <button class="plan-btn ${plan.btnClass}" data-plan="${plan.id}" ${userPlan === plan.id ? 'disabled' : ''}>${plan.btnText}</button>
+        `;
+        plansGrid.appendChild(card);
+    });
+
+    document.querySelectorAll('.plan-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const planId = this.dataset.plan;
+            if (userPlan === planId) { alert('أنت مشترك بالفعل في هذه الباقة.'); return; }
+            paymentModal.dataset.selectedPlan = planId;
+            paymentModal.classList.add('open');
+        });
+    });
+}
+
+// ============================================================
+// 17. نافذة الدفع مع التحقق من البطاقة
+// ============================================================
+closePaymentBtn.addEventListener('click', function() { paymentModal.classList.remove('open'); });
+paymentModal.addEventListener('click', function(e) { if (e.target === this) paymentModal.classList.remove('open'); });
+
+confirmPaymentBtn.addEventListener('click', function() {
+    const cardNum = cardNumber.value.replace(/\s/g, '');
+    const expiry = cardExpiry.value.trim();
+    const cvv = cardCvv.value.trim();
+    const name = cardName.value.trim();
+
+    if (!cardNum || !expiry || !cvv || !name) {
+        alert('الرجاء ملء جميع بيانات البطاقة.');
+        return;
+    }
+    const firstDigit = cardNum.charAt(0);
+    if (firstDigit !== '4' && firstDigit !== '5') {
+        alert('⚠️ رقم البطاقة غير صالح. يجب أن تبدأ بـ 4 (Visa) أو 5 (Mastercard).');
+        return;
+    }
+    if (cardNum.length < 13 || cardNum.length > 19) {
+        alert('⚠️ رقم البطاقة غير صالح (يجب أن يكون بين 13 و 19 رقماً).');
+        return;
+    }
+    if (!/^\d{2}\/\d{2}$/.test(expiry)) {
+        alert('⚠️ تاريخ الانتهاء غير صالح (MM/YY).');
+        return;
+    }
+    if (!/^\d{3,4}$/.test(cvv)) {
+        alert('⚠️ رمز CVV غير صالح (3 أو 4 أرقام).');
+        return;
+    }
+
+    const plan = paymentModal.dataset.selectedPlan || 'pro';
+    userPlan = plan;
+    try { localStorage.setItem('userPlan', userPlan); } catch(e) {}
+    renderPlans();
+    updatePlanStatus();
+    loadQuestion(currentIndex);
+    updateUILanguage();
+    paymentModal.classList.remove('open');
+    alert(`✅ تم تفعيل الباقة ${plan === 'pro' ? 'المميزة' : 'الاحترافية'} بنجاح!`);
+});
+
+cardNumber.addEventListener('input', function() {
+    let val = this.value.replace(/\s/g, '');
+    if (val.length > 19) val = val.slice(0, 19);
+    let formatted = '';
+    for (let i=0; i<val.length; i+=4) {
+        formatted += val.slice(i, i+4) + ' ';
+    }
+    this.value = formatted.trim();
+});
+
+cardExpiry.addEventListener('input', function() {
+    let val = this.value.replace(/\D/g, '');
+    if (val.length >= 2) {
+        val = val.slice(0,2) + '/' + val.slice(2,4);
+    }
+    this.value = val;
+});
+
+cardCvv.addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g, '').slice(0, 4);
+});
+
+// ============================================================
+// 18. تغيير المهنة
+// ============================================================
+careerSelect.addEventListener('change', function() {
+    const newCareer = this.value;
+    if (newCareer !== currentCareer) {
+        currentCareer = newCareer;
+        currentIndex = 0;
+        loadQuestion(0);
+        resultsArea.style.display = 'none';
+        if (isRecording) stopRecording();
+        updateAdminQuestionsList();
+    }
+});
+
+// ============================================================
+// 19. التهيئة النهائية
+// ============================================================
+function init() {
+    try { const storedPlan = localStorage.getItem('userPlan'); if (storedPlan && ['free','pro','premium'].includes(storedPlan)) userPlan = storedPlan; } catch(e) {}
+    try { const hist = localStorage.getItem('interview_history'); if (hist) sessionHistory = JSON.parse(hist); } catch(e) {}
+
+    populateCareerSelect();
+    loadFavorites();
+    loadQuestion(0);
+    updateUILanguage();
+    renderHistory();
+
+    window.addEventListener('beforeunload', function() {
+        try { localStorage.setItem('interview_history', JSON.stringify(sessionHistory)); } catch(e) {}
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+        stopWaveVisualization();
+        if (audioContext && audioContext.state !== 'closed') audioContext.close();
+        stopSpeechRecognition();
+        stopPrepTimer();
+    });
+}
+
+init();
+console.log('✅ Smart Interview Coach v7.0 with full translation support loaded!');
+</script>
+</body>
+</html>
